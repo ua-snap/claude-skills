@@ -1,0 +1,686 @@
+{
+ "axeVersion": "4.14.1",
+ "rules": {
+  "accesskeys": {
+   "wcag": [],
+   "level": "best-practice",
+   "help": "accesskey attribute value should be unique"
+  },
+  "area-alt": {
+   "wcag": [
+    "2.4.4",
+    "4.1.2"
+   ],
+   "level": "wcag2a",
+   "help": "Active <area> elements must have alternative text"
+  },
+  "aria-allowed-attr": {
+   "wcag": [
+    "4.1.2"
+   ],
+   "level": "wcag2a",
+   "help": "Elements must only use supported ARIA attributes"
+  },
+  "aria-allowed-role": {
+   "wcag": [],
+   "level": "best-practice",
+   "help": "ARIA role should be appropriate for the element"
+  },
+  "aria-braille-equivalent": {
+   "wcag": [
+    "4.1.2"
+   ],
+   "level": "wcag2a",
+   "help": "aria-braille attributes must have a non-braille equivalent"
+  },
+  "aria-command-name": {
+   "wcag": [
+    "4.1.2"
+   ],
+   "level": "wcag2a",
+   "help": "ARIA commands must have an accessible name"
+  },
+  "aria-conditional-attr": {
+   "wcag": [
+    "4.1.2"
+   ],
+   "level": "wcag2a",
+   "help": "ARIA attributes must be used as specified for the element's role"
+  },
+  "aria-deprecated-role": {
+   "wcag": [
+    "4.1.2"
+   ],
+   "level": "wcag2a",
+   "help": "Deprecated ARIA roles must not be used"
+  },
+  "aria-dialog-name": {
+   "wcag": [],
+   "level": "best-practice",
+   "help": "ARIA dialog and alertdialog nodes should have an accessible name"
+  },
+  "aria-hidden-body": {
+   "wcag": [
+    "1.3.1",
+    "4.1.2"
+   ],
+   "level": "wcag2a",
+   "help": "aria-hidden=\"true\" must not be present on the document body"
+  },
+  "aria-hidden-focus": {
+   "wcag": [
+    "4.1.2"
+   ],
+   "level": "wcag2a",
+   "help": "ARIA hidden element must not be focusable or contain focusable elements"
+  },
+  "aria-input-field-name": {
+   "wcag": [
+    "4.1.2"
+   ],
+   "level": "wcag2a",
+   "help": "ARIA input fields must have an accessible name"
+  },
+  "aria-meter-name": {
+   "wcag": [
+    "1.1.1"
+   ],
+   "level": "wcag2a",
+   "help": "ARIA meter nodes must have an accessible name"
+  },
+  "aria-progressbar-name": {
+   "wcag": [
+    "1.1.1"
+   ],
+   "level": "wcag2a",
+   "help": "ARIA progressbar nodes must have an accessible name"
+  },
+  "aria-prohibited-attr": {
+   "wcag": [
+    "4.1.2"
+   ],
+   "level": "wcag2a",
+   "help": "Elements must only use permitted ARIA attributes"
+  },
+  "aria-required-attr": {
+   "wcag": [
+    "4.1.2"
+   ],
+   "level": "wcag2a",
+   "help": "Required ARIA attributes must be provided"
+  },
+  "aria-required-children": {
+   "wcag": [
+    "1.3.1"
+   ],
+   "level": "wcag2a",
+   "help": "Certain ARIA roles must contain particular children"
+  },
+  "aria-required-parent": {
+   "wcag": [
+    "1.3.1"
+   ],
+   "level": "wcag2a",
+   "help": "Certain ARIA roles must be contained by particular parents"
+  },
+  "aria-roledescription": {
+   "wcag": [
+    "4.1.2"
+   ],
+   "level": "wcag2a",
+   "help": "aria-roledescription must be on elements with a semantic role"
+  },
+  "aria-roles": {
+   "wcag": [
+    "4.1.2"
+   ],
+   "level": "wcag2a",
+   "help": "ARIA roles used must conform to valid values"
+  },
+  "aria-tab-name": {
+   "wcag": [
+    "4.1.2"
+   ],
+   "level": "wcag2a",
+   "help": "ARIA tab nodes must have an accessible name"
+  },
+  "aria-text": {
+   "wcag": [],
+   "level": "best-practice",
+   "help": "\"role=text\" should have no focusable descendants"
+  },
+  "aria-toggle-field-name": {
+   "wcag": [
+    "4.1.2"
+   ],
+   "level": "wcag2a",
+   "help": "ARIA toggle fields must have an accessible name"
+  },
+  "aria-tooltip-name": {
+   "wcag": [
+    "4.1.2"
+   ],
+   "level": "wcag2a",
+   "help": "ARIA tooltip nodes must have an accessible name"
+  },
+  "aria-treeitem-name": {
+   "wcag": [],
+   "level": "best-practice",
+   "help": "ARIA treeitem nodes should have an accessible name"
+  },
+  "aria-valid-attr-value": {
+   "wcag": [
+    "4.1.2"
+   ],
+   "level": "wcag2a",
+   "help": "ARIA attributes must conform to valid values"
+  },
+  "aria-valid-attr": {
+   "wcag": [
+    "4.1.2"
+   ],
+   "level": "wcag2a",
+   "help": "ARIA attributes must conform to valid names"
+  },
+  "audio-caption": {
+   "wcag": [
+    "1.2.1"
+   ],
+   "level": "wcag2a",
+   "help": "<audio> elements must have a captions track"
+  },
+  "autocomplete-valid": {
+   "wcag": [
+    "1.3.5"
+   ],
+   "level": "wcag21aa",
+   "help": "autocomplete attribute must be used correctly"
+  },
+  "avoid-inline-spacing": {
+   "wcag": [
+    "1.4.12"
+   ],
+   "level": "wcag21aa",
+   "help": "Inline text spacing must be adjustable with custom stylesheets"
+  },
+  "blink": {
+   "wcag": [
+    "2.2.2"
+   ],
+   "level": "wcag2a",
+   "help": "<blink> elements are deprecated and must not be used"
+  },
+  "button-name": {
+   "wcag": [
+    "4.1.2"
+   ],
+   "level": "wcag2a",
+   "help": "Buttons must have discernible text"
+  },
+  "bypass": {
+   "wcag": [
+    "2.4.1"
+   ],
+   "level": "wcag2a",
+   "help": "Page must have means to bypass repeated blocks"
+  },
+  "color-contrast-enhanced": {
+   "wcag": [
+    "1.4.6"
+   ],
+   "level": "wcag2aaa",
+   "help": "Elements must meet enhanced color contrast ratio thresholds"
+  },
+  "color-contrast": {
+   "wcag": [
+    "1.4.3"
+   ],
+   "level": "wcag2aa",
+   "help": "Elements must meet minimum color contrast ratio thresholds"
+  },
+  "css-orientation-lock": {
+   "wcag": [
+    "1.3.4"
+   ],
+   "level": "wcag21aa",
+   "help": "CSS Media queries must not lock display orientation"
+  },
+  "definition-list": {
+   "wcag": [
+    "1.3.1"
+   ],
+   "level": "wcag2a",
+   "help": "<dl> elements must only directly contain properly-ordered <dt> and <dd> groups, <script>, <template> or <div> elements"
+  },
+  "dlitem": {
+   "wcag": [
+    "1.3.1"
+   ],
+   "level": "wcag2a",
+   "help": "<dt> and <dd> elements must be contained by a <dl>"
+  },
+  "document-title": {
+   "wcag": [
+    "2.4.2"
+   ],
+   "level": "wcag2a",
+   "help": "Documents must have <title> element to aid in navigation"
+  },
+  "duplicate-id-active": {
+   "wcag": [
+    "4.1.1"
+   ],
+   "level": "",
+   "help": "IDs of active elements must be unique"
+  },
+  "duplicate-id-aria": {
+   "wcag": [
+    "4.1.2"
+   ],
+   "level": "wcag2a",
+   "help": "IDs used in ARIA and labels must be unique"
+  },
+  "duplicate-id": {
+   "wcag": [
+    "4.1.1"
+   ],
+   "level": "",
+   "help": "id attribute value must be unique"
+  },
+  "empty-heading": {
+   "wcag": [],
+   "level": "best-practice",
+   "help": "Headings should not be empty"
+  },
+  "empty-table-header": {
+   "wcag": [],
+   "level": "best-practice",
+   "help": "Table header text should not be empty"
+  },
+  "focus-order-semantics": {
+   "wcag": [],
+   "level": "best-practice",
+   "help": "Elements in the focus order should have an appropriate role"
+  },
+  "form-field-multiple-labels": {
+   "wcag": [
+    "3.3.2"
+   ],
+   "level": "wcag2a",
+   "help": "Form field must not have multiple label elements"
+  },
+  "frame-focusable-content": {
+   "wcag": [
+    "2.1.1"
+   ],
+   "level": "wcag2a",
+   "help": "Frames with focusable content must not have tabindex=-1"
+  },
+  "frame-tested": {
+   "wcag": [],
+   "level": "best-practice",
+   "help": "Frames should be tested with axe-core"
+  },
+  "frame-title-unique": {
+   "wcag": [
+    "4.1.2"
+   ],
+   "level": "wcag2a",
+   "help": "Frames must have a unique title attribute"
+  },
+  "frame-title": {
+   "wcag": [
+    "4.1.2"
+   ],
+   "level": "wcag2a",
+   "help": "Frames must have an accessible name"
+  },
+  "heading-order": {
+   "wcag": [],
+   "level": "best-practice",
+   "help": "Heading levels should only increase by one"
+  },
+  "hidden-content": {
+   "wcag": [],
+   "level": "best-practice",
+   "help": "Hidden content on the page should be analyzed"
+  },
+  "html-has-lang": {
+   "wcag": [
+    "3.1.1"
+   ],
+   "level": "wcag2a",
+   "help": "<html> element must have a lang attribute"
+  },
+  "html-lang-valid": {
+   "wcag": [
+    "3.1.1"
+   ],
+   "level": "wcag2a",
+   "help": "<html> element must have a valid value for the lang attribute"
+  },
+  "html-xml-lang-mismatch": {
+   "wcag": [
+    "3.1.1"
+   ],
+   "level": "wcag2a",
+   "help": "HTML elements with lang and xml:lang must have the same base language"
+  },
+  "identical-links-same-purpose": {
+   "wcag": [
+    "2.4.9"
+   ],
+   "level": "wcag2aaa",
+   "help": "Links with the same name must have a similar purpose"
+  },
+  "image-alt": {
+   "wcag": [
+    "1.1.1"
+   ],
+   "level": "wcag2a",
+   "help": "Images must have alternative text"
+  },
+  "image-redundant-alt": {
+   "wcag": [],
+   "level": "best-practice",
+   "help": "Alternative text of images should not be repeated as text"
+  },
+  "input-button-name": {
+   "wcag": [
+    "4.1.2"
+   ],
+   "level": "wcag2a",
+   "help": "Input buttons must have discernible text"
+  },
+  "input-image-alt": {
+   "wcag": [
+    "1.1.1",
+    "4.1.2"
+   ],
+   "level": "wcag2a",
+   "help": "Image buttons must have alternative text"
+  },
+  "label-content-name-mismatch": {
+   "wcag": [
+    "2.5.3"
+   ],
+   "level": "wcag21a",
+   "help": "Elements must have their visible text as part of their accessible name"
+  },
+  "label-title-only": {
+   "wcag": [],
+   "level": "best-practice",
+   "help": "Form elements should have a visible label"
+  },
+  "label": {
+   "wcag": [
+    "4.1.2"
+   ],
+   "level": "wcag2a",
+   "help": "Form elements must have labels"
+  },
+  "landmark-banner-is-top-level": {
+   "wcag": [],
+   "level": "best-practice",
+   "help": "Banner landmark should not be contained in another landmark"
+  },
+  "landmark-complementary-is-top-level": {
+   "wcag": [],
+   "level": "best-practice",
+   "help": "Aside should not be contained in another landmark"
+  },
+  "landmark-contentinfo-is-top-level": {
+   "wcag": [],
+   "level": "best-practice",
+   "help": "Contentinfo landmark should not be contained in another landmark"
+  },
+  "landmark-main-is-top-level": {
+   "wcag": [],
+   "level": "best-practice",
+   "help": "Main landmark should not be contained in another landmark"
+  },
+  "landmark-no-duplicate-banner": {
+   "wcag": [],
+   "level": "best-practice",
+   "help": "Document should not have more than one banner landmark"
+  },
+  "landmark-no-duplicate-contentinfo": {
+   "wcag": [],
+   "level": "best-practice",
+   "help": "Document should not have more than one contentinfo landmark"
+  },
+  "landmark-no-duplicate-main": {
+   "wcag": [],
+   "level": "best-practice",
+   "help": "Document should not have more than one main landmark"
+  },
+  "landmark-one-main": {
+   "wcag": [],
+   "level": "best-practice",
+   "help": "Document should have one main landmark"
+  },
+  "landmark-unique": {
+   "wcag": [],
+   "level": "best-practice",
+   "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination"
+  },
+  "link-in-text-block": {
+   "wcag": [
+    "1.4.1"
+   ],
+   "level": "wcag2a",
+   "help": "Links must be distinguishable without relying on color"
+  },
+  "link-name": {
+   "wcag": [
+    "2.4.4",
+    "4.1.2"
+   ],
+   "level": "wcag2a",
+   "help": "Links must have discernible text"
+  },
+  "list": {
+   "wcag": [
+    "1.3.1"
+   ],
+   "level": "wcag2a",
+   "help": "<ul> and <ol> must only directly contain <li>, <script> or <template> elements"
+  },
+  "listitem": {
+   "wcag": [
+    "1.3.1"
+   ],
+   "level": "wcag2a",
+   "help": "<li> elements must be contained in a <ul> or <ol>"
+  },
+  "marquee": {
+   "wcag": [
+    "2.2.2"
+   ],
+   "level": "wcag2a",
+   "help": "<marquee> elements are deprecated and must not be used"
+  },
+  "meta-refresh-no-exceptions": {
+   "wcag": [
+    "2.2.4",
+    "3.2.5"
+   ],
+   "level": "wcag2aaa",
+   "help": "Delayed refresh must not be used"
+  },
+  "meta-refresh": {
+   "wcag": [
+    "2.2.1"
+   ],
+   "level": "wcag2a",
+   "help": "Delayed refresh under 20 hours must not be used"
+  },
+  "meta-viewport-large": {
+   "wcag": [],
+   "level": "best-practice",
+   "help": "Users should be able to zoom and scale the text up to 500%"
+  },
+  "meta-viewport": {
+   "wcag": [
+    "1.4.4"
+   ],
+   "level": "wcag2aa",
+   "help": "Zooming and scaling must not be disabled"
+  },
+  "nested-interactive": {
+   "wcag": [
+    "4.1.2"
+   ],
+   "level": "wcag2a",
+   "help": "Interactive controls must not be nested"
+  },
+  "no-autoplay-audio": {
+   "wcag": [
+    "1.4.2"
+   ],
+   "level": "wcag2a",
+   "help": "<video> or <audio> elements must not play automatically"
+  },
+  "object-alt": {
+   "wcag": [
+    "1.1.1"
+   ],
+   "level": "wcag2a",
+   "help": "<object> elements must have alternative text"
+  },
+  "p-as-heading": {
+   "wcag": [
+    "1.3.1"
+   ],
+   "level": "wcag2a",
+   "help": "Styled <p> elements must not be used as headings"
+  },
+  "page-has-heading-one": {
+   "wcag": [],
+   "level": "best-practice",
+   "help": "Page should contain a level-one heading"
+  },
+  "presentation-role-conflict": {
+   "wcag": [],
+   "level": "best-practice",
+   "help": "Elements marked as presentational should be consistently ignored"
+  },
+  "region": {
+   "wcag": [],
+   "level": "best-practice",
+   "help": "All page content should be contained by landmarks"
+  },
+  "role-img-alt": {
+   "wcag": [
+    "1.1.1"
+   ],
+   "level": "wcag2a",
+   "help": "[role=\"img\"] and [role=\"image\"] elements must have alternative text"
+  },
+  "scope-attr-valid": {
+   "wcag": [],
+   "level": "best-practice",
+   "help": "scope attribute should be used correctly"
+  },
+  "scrollable-region-focusable": {
+   "wcag": [
+    "2.1.1",
+    "2.1.3"
+   ],
+   "level": "wcag2a",
+   "help": "Scrollable region must have keyboard access"
+  },
+  "select-name": {
+   "wcag": [
+    "4.1.2"
+   ],
+   "level": "wcag2a",
+   "help": "Select element must have an accessible name"
+  },
+  "server-side-image-map": {
+   "wcag": [
+    "2.1.1"
+   ],
+   "level": "wcag2a",
+   "help": "Server-side image maps must not be used"
+  },
+  "skip-link": {
+   "wcag": [],
+   "level": "best-practice",
+   "help": "The skip-link target should exist and be focusable"
+  },
+  "summary-name": {
+   "wcag": [
+    "4.1.2"
+   ],
+   "level": "wcag2a",
+   "help": "Summary elements must have discernible text"
+  },
+  "svg-img-alt": {
+   "wcag": [
+    "1.1.1"
+   ],
+   "level": "wcag2a",
+   "help": "<svg> elements with an img or image role must have alternative text"
+  },
+  "tabindex": {
+   "wcag": [],
+   "level": "best-practice",
+   "help": "Elements should not have tabindex greater than zero"
+  },
+  "table-duplicate-name": {
+   "wcag": [],
+   "level": "best-practice",
+   "help": "Tables should not have the same summary and caption"
+  },
+  "table-fake-caption": {
+   "wcag": [
+    "1.3.1"
+   ],
+   "level": "wcag2a",
+   "help": "Data or header cells must not be used to give caption to a data table."
+  },
+  "target-size": {
+   "wcag": [
+    "2.5.8"
+   ],
+   "level": "wcag22aa",
+   "help": "All touch targets must be 24px large, or leave sufficient space"
+  },
+  "td-has-header": {
+   "wcag": [
+    "1.3.1"
+   ],
+   "level": "wcag2a",
+   "help": "Non-empty <td> elements in larger <table> must have an associated table header"
+  },
+  "td-headers-attr": {
+   "wcag": [
+    "1.3.1"
+   ],
+   "level": "wcag2a",
+   "help": "Table cell headers attributes must refer to other <th> elements in the same table"
+  },
+  "th-has-data-cells": {
+   "wcag": [
+    "1.3.1"
+   ],
+   "level": "wcag2a",
+   "help": "Table headers in a data table must refer to data cells"
+  },
+  "valid-lang": {
+   "wcag": [
+    "3.1.2"
+   ],
+   "level": "wcag2aa",
+   "help": "lang attribute must have a valid value"
+  },
+  "video-caption": {
+   "wcag": [
+    "1.2.2"
+   ],
+   "level": "wcag2a",
+   "help": "<video> elements must have captions"
+  }
+ }
+}

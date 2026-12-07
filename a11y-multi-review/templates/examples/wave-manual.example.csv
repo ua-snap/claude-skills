@@ -1,0 +1,5 @@
+page,url,category,item_id,count,description,selectors,aim_score,mode
+Home,https://www.example.com/,error,alt_missing,2,Missing alternative text,img.hero | img.promo-1,,online report
+Home,https://www.example.com/,contrast,contrast,14,Very low contrast,,,online report
+Home,https://www.example.com/,alert,heading_skipped,1,Skipped heading level,,,online report
+Account dashboard,https://www.example.com/account,error,label_missing,1,Missing form label,#search-orders,,extension
