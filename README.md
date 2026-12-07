@@ -10,3 +10,11 @@ There are several ways you can install these skills, but to install them en mass
 git clone git@github.com:ua-snap/claude-skills.git
 mv claude-skills ~/.claude/skills
 ```
+
+## Use
+
+Claude can and will determine which skills to use automatically based on context, but you can also run a skill explicitly using a forward flash. Like this, for example:
+
+```
+/a11y-multi-review <website-url>
+```
