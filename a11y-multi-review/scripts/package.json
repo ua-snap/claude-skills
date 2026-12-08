@@ -1,0 +1,18 @@
+{
+  "name": "a11y-multi-review-scripts",
+  "version": "1.0.0",
+  "private": true,
+  "description": "pa11y-ci runner, login helper and merge tooling for the a11y-multi-review skill",
+  "engines": {
+    "node": "^22.13.0 || >=24"
+  },
+  "scripts": {
+    "login": "node login-profile.js",
+    "scan": "node run-pa11y.js",
+    "merge": "python3 merge_findings.py"
+  },
+  "dependencies": {
+    "pa11y-ci": "5.0.0",
+    "puppeteer": "^25.9.0"
+  }
+}

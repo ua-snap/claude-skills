@@ -1,0 +1,2 @@
+page,url,state,criterion,concept,severity,description,element,recommendation,affected_users,evidence
+Account dashboard,https://www.example.com/account,user menu open,2.1.2,keyboard-trap,Critical,"Focus enters the user menu and Tab cycles inside it; Escape does not close it",button[aria-controls='user-menu'],"Close the menu on Escape and return focus to the toggle; let Tab leave the menu",,screenshots/dashboard-menu-trap.png

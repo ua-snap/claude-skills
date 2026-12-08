@@ -1,0 +1,49 @@
+{
+  "site": "Example Co",
+  "baseUrl": "https://www.example.com",
+  "standard": "WCAG 2.2 AA",
+
+  "auth": {
+    "loginUrl": "https://www.example.com/login",
+    "profileDir": ".a11y-profile",
+    "account": "a11y-test@example.com (dedicated test account; password is entered by a person, never stored here)"
+  },
+
+  "viewports": [
+    {"name": "desktop", "width": 1280, "height": 900},
+    {"name": "mobile", "width": 375, "height": 812}
+  ],
+
+  "waitMs": 1500,
+  "timeoutMs": 60000,
+  "includeWarnings": false,
+  "hideElements": "",
+
+  "pages": [
+    {"name": "Home", "url": "https://www.example.com/", "auth": false,
+     "states": [
+       {"name": "main menu open", "actions": ["click element #menu-toggle", "wait for element #main-menu to be visible"]}
+     ]},
+    {"name": "Search results", "url": "https://www.example.com/search?q=shoes", "auth": false},
+    {"name": "Product detail", "url": "https://www.example.com/products/sample-item", "auth": false},
+    {"name": "Contact form", "url": "https://www.example.com/contact", "auth": false},
+    {"name": "Sign in", "url": "https://www.example.com/login", "auth": false},
+    {"name": "Account dashboard", "url": "https://www.example.com/account", "auth": true,
+     "states": [
+       {"name": "user menu open", "actions": ["click element button[aria-controls='user-menu']", "wait for element #user-menu to be visible"]}
+     ]},
+    {"name": "Account settings", "url": "https://www.example.com/account/settings", "auth": true}
+  ],
+
+  "safety": {
+    "_note": "run-pa11y.js refuses URLs/clicks that look destructive (logout, delete, cancel, checkout, submit...). If one is genuinely safe (e.g. a 'cancellation policy' page), add the exact URL or action string here.",
+    "allowList": []
+  },
+
+  "_notes": [
+    "Every page needs name, url, auth. Names are used as keys across all tools: keep them stable.",
+    "States: actions may only click to open UI, wait, or check/uncheck. Never typing into fields, never submitting.",
+    "Choose one page per template plus key flows; do not crawl production.",
+    "Remove the _notes and _note fields if you like; they are ignored."
+  ]
+}
