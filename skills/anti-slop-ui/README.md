@@ -43,22 +43,16 @@ through a list of design notes, it:
 
 ## Where the rules come from
 
-Each rule in [references/rules.md](references/rules.md) carries a tag:
-
-- **[G §n]** and **[G core]**: smell n, or the motivated-move test, in
-  "LLM UI Smells & How to Avoid Them", a gist by birep.
-- **[S nn]** and **[S Gate n]**: a reference module or pre-emit gate of the
-  `anti-slop-design` Claude Code skill by Feranmi.
-- **[H]**: a house rule, learned in the Arctic-EDS cleanup.
+Each rule in [references/rules.md](references/rules.md) carries a tag
+naming its source: "LLM UI Smells & How to Avoid Them", a gist by birep;
+the `anti-slop-design` Claude Code skill by Feranmi; or a house rule of
+our own. The legend is at the top of rules.md.
 
 Most rules cite at least one outside source. No text is copied from either:
 the gist has no license, so only its ideas are restated in new words; the
 skill is MIT-licensed, but is cited rather than copied. Projects that adopt
 the checklist keep the tags, so the credit travels with it. Authors, links,
 licenses and pinned versions are in [CREDITS.md](CREDITS.md).
-
-If Feranmi's skill is installed too, Claude can load its modules for more
-depth. This skill doesn't need it.
 
 ## What the scripts check, and what they don't
 
@@ -77,26 +71,16 @@ that Claude, or you, makes against the checklist.
 
 ## Running the scripts yourself
 
-From the project being audited. The source scan needs nothing installed:
-
-```bash
-node <skill>/scripts/audit-css.js src --tokens=src/styles/tokens.scss --allow-vars
-```
-
-The page audits need the dev server running, Playwright in the project's
-`node_modules` and Node 20 or later (`axe.js` also needs
-`npm i -D axe-core`):
-
-```bash
-NODE_PATH=$PWD/node_modules node <skill>/scripts/audit-text.js http://localhost:3000 / /about --sizes=20,24,32,40,48
-NODE_PATH=$PWD/node_modules node <skill>/scripts/axe.js http://localhost:3000 / /about
-```
+The commands, what each script needs, and its options are in
+[references/process.md](references/process.md#verification). In short: the
+source scan needs nothing installed; the page audits need the project's dev
+server, Playwright and Node 20 or later. The values for `--tokens`,
+`--sizes` and `--ignore` come from the project's
+`docs/anti-slop-context.md`.
 
 All three end with a summary ranking what they found (files, pages, axe
-rules), which is what the audit report is built from, and exit 1 when they
-find a problem, so they can gate a script or CI step. Their options are listed at the top of each script; the values for
-`--tokens`, `--sizes` and `--ignore` come from the project's
-`docs/anti-slop-context.md`.
+rules), which the audit report is built from, and exit 1 when they find a
+problem, so they can gate a script or CI step.
 
 ## Installing
 

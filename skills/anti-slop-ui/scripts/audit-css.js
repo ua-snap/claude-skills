@@ -21,9 +21,9 @@
 //               into type and color, for the audit report
 //
 // Skipped: node_modules, build output, tests, *.min.* files, reset values
-// (inherit, initial, unset, revert, 100%, 1em), hex-like text in comment
-// lines and issue references ("issue #452"), and any line that contains
-// "anti-slop: allow" (say why in that comment).
+// (inherit, initial, unset, revert, 100%, 1em), comment lines (so
+// commented-out CSS doesn't count), issue references ("issue #452"), and
+// any line that contains "anti-slop: allow" (say why in that comment).
 //
 // Not caught: sizes inside nested chart options (Plotly's font: { size: 12 })
 // and canvas font strings. Review chart code by hand.
@@ -82,7 +82,9 @@ const rules = [
 ]
 const HEX = /(?<![\w&#])#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})(?![\w-])/g
 const NOT_A_COLOR = /((href|to|id|for|xlink:href|url\()\s*=?\s*["']?|(issue|pr|pull request|ticket|bug|see)\s*)$/i
-const COMMENT = /^\s*(\/\/|\/\*|\*|<!--)/
+// A line that starts a comment, or continues a block comment (" * text"),
+// but not CSS's * selector ("* {", "*, *::before").
+const COMMENT = /^\s*(\/\/|\/\*|<!--|\*(?!\s*[{,:])(\s|\/|$))/
 
 const clean = v => v.trim().replace(/\s*!important$/i, '').replace(/^['"`]|['"`]$/g, '').trim()
 const allowed = (value, kind) => {
@@ -98,7 +100,7 @@ for (const file of files) {
   const lines = fs.readFileSync(file, 'utf8').split('\n')
   const hits = []
   lines.forEach((line, i) => {
-    if (line.includes('anti-slop: allow')) return
+    if (line.includes('anti-slop: allow') || COMMENT.test(line)) return
     const seen = new Set()
     for (const { re, kind } of rules) {
       for (const m of line.matchAll(re)) {
@@ -110,7 +112,7 @@ for (const file of files) {
         hits.push({ kind: 'type', text: `${i + 1}: ${prop}: ${value.slice(0, 40)}` })
       }
     }
-    if (checkHex && !COMMENT.test(line)) {
+    if (checkHex) {
       for (const m of line.matchAll(HEX)) {
         if (NOT_A_COLOR.test(line.slice(0, m.index))) continue
         hits.push({ kind: 'color', text: `${i + 1}: color ${m[0]}` })

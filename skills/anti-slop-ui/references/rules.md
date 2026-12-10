@@ -32,7 +32,7 @@ project's `docs/anti-slop-context.md`.
       picture, if alt text carries its content. [H]
 - [ ] **Emphasis goes up.** Ledes one step above body; small headings at body
       size, set apart by weight. [H]
-- [ ] **Body copy capped at {measure, e.g. 65ch}**, set once on text
+- [ ] **Body copy capped at {line length cap, e.g. 65ch}**, set once on text
       elements, measured in each one's own size. Don't add other caps. A block
       that needs a full-width rule wraps its `<p>` in a `<div>` that carries
       the rule. [H, S 04]
@@ -67,8 +67,8 @@ project's `docs/anti-slop-context.md`.
 - [ ] **No grids of identical cards**; a list is a list. [G §5, S Gate 1]
 - [ ] **No centered hero** of badge, headline, grey subheading and two
       buttons. Text keeps one left edge. [S Gate 1]
-- [ ] **Center the column, not the text.** A page column of {container
-      width} centered on wide screens; text left-aligned inside it. [H]
+- [ ] **Center the column, not the text.** A {page column} centered on
+      wide screens; text left-aligned inside it. [H]
 - [ ] **No alternating background bands.** [S 05]
 - [ ] **Show the product early**, with a real example rather than a
       description of one. [S 05]

@@ -1,32 +1,28 @@
 ---
 name: anti-slop-ui
-description: Review and fix a web front end so it stops reading as generic AI-generated design ("AI slop"), using a house checklist, a per-project context file, a running pass log with open items, and scripted audits (overflow, line length, minimum text size, axe-core). Use when asked to audit or clean up a site's design, remove AI slop, apply the anti-slop checklist, run a design review pass, or work through a list of design review notes on an existing site.
+description: Review and fix a web front end so it stops reading as generic AI-generated design ("AI slop"), using a house checklist, a per-project context file, a running pass log with open items, an audit report in chat before any fix, and scripted audits (type sizes and hex colors set by hand in the source; overflow, line length, text size and type scale on rendered pages; axe-core). Use when asked to audit or clean up a site's design, remove AI slop, apply the anti-slop checklist, run a design review pass, or work through a list of design review notes on an existing site.
 license: MIT
 ---
 
 # Anti-slop UI review
 
-A working method for taking an existing site from "looks generated" to "looks
-designed for its users". It is a checklist plus a way of working: decide the
-project's values once, audit against the rules, fix, verify with scripts, and
-keep a log of what was done and what is still open.
+A working method for taking an existing site from "looks generated" to "not
+as much". It is a checklist plus a way of working: decide the project's
+values once, audit against the rules, fix, verify with scripts, and keep a
+log of what was done and what is still open.
 
-It grew out of a cleanup of a climate-data web app and draws on two
-outside sources, credited in [CREDITS.md](CREDITS.md):
+It draws on two outside sources, the "LLM UI Smells" gist by birep and the
+`anti-slop-design` skill by Feranmi. Each rule in
+[references/rules.md](references/rules.md) carries a tag for its source;
+the legend is at the top of that file, and the sources and their licenses
+are in [CREDITS.md](CREDITS.md). If the `anti-slop-design` skill is
+installed, load its modules for depth; this skill doesn't need it.
 
-- **[G]** "LLM UI Smells & How to Avoid Them", a gist by birep. Cited as
-  [G §n] for its numbered smells and [G core] for its motivated-move test.
-  Linked, not copied.
-- **[S]** the `anti-slop-design` Claude Code skill by Feranmi (MIT). Cited as
-  [S nn] for its reference modules and [S Gate n] for its pre-emit
-  checklist. If that skill is installed, load its modules for depth; this
-  skill doesn't need it.
-
-## The one test
+## Two tests
 
 For every visual element, ask: does it show state, hierarchy or a next step
-for *this* product's users? If not, remove it. [G core] Then remove the logo:
-could the page be anyone's? [S Gate 2]
+for _this_ product's users? If not, remove it. [G core] For every page,
+cover the logo: could the page be anyone's? [S Gate 2]
 
 ## Protocol
 
@@ -37,14 +33,15 @@ could the page be anyone's? [S Gate 2]
    (the floor), text color, palette, line length, container widths, and a
    one-sentence visual direction. State any value you inferred. Every later
    decision reads from this file, so values stop being re-decided.
-2. **Keep two files in the project.** `docs/anti-slop-checklist.md` holds the
-   project's rules (start from [references/rules.md](references/rules.md),
-   keep the source tags, date each house decision). `docs/design-cleanup-checklist.md`
-   is the pass log: one section per pass, each change as a checked box,
-   and an **Open items** section of unchecked boxes for anything deferred.
-3. **Audit before editing.** Run the scripts from step 6 first, as a
-   baseline, then go page by page against the rules for what they can't
-   measure. Write every finding into the pass log as you go.
+2. **Keep two files in the project.** `docs/anti-slop-checklist.md` holds
+   the project's rules (start from [references/rules.md](references/rules.md),
+   keep the source tags, date each house decision).
+   `docs/design-cleanup-checklist.md` is the pass log: one section per pass,
+   each change as a checked box, and an **Open items** section of unchecked
+   boxes for anything deferred.
+3. **Audit before editing.** Run the scripts from "Verify each pass" first,
+   as a baseline, then go page by page against the rules for what they
+   can't measure. Write every finding into the pass log as you go.
 4. **Report the audit in chat, then stop.** Before changing anything, give
    the user a short report of where the problems cluster: the hotspots
    ranked, measured findings kept apart from judgment calls, a proposed
@@ -56,29 +53,30 @@ could the page be anyone's? [S Gate 2]
    accessibility). When the user hands over a review list, treat each item
    as a checklist entry; if an item conflicts with an earlier rule, change
    the rule in the checklist rather than leaving the two in conflict.
-6. **Verify with scripts, not eyes alone.** See
-   [references/process.md](references/process.md#verification). At minimum:
-   [scripts/audit-css.js](scripts/audit-css.js) on the source (no type sizes
-   or hex colors set by hand outside the token files);
-   [scripts/audit-text.js](scripts/audit-text.js) with `--sizes` (no
-   horizontal overflow, no copy past the line-length cap, nothing under the
-   body size or off the type scale) and [scripts/axe.js](scripts/axe.js) (no
-   serious violations) on every page at 375, 768, 1024 and 1440px; a keyboard
-   pass; screenshots of what changed. The scripts check sizes and colors,
-   not judgment: cards, badges, copy and direction still need your review.
-   Close each pass with the counts before and after, from the summaries.
+6. **Verify each pass with scripts, not eyes alone, then close it.** Run
+   [scripts/audit-css.js](scripts/audit-css.js) on the source, and
+   [scripts/audit-text.js](scripts/audit-text.js) with `--sizes` and
+   [scripts/axe.js](scripts/axe.js) on every page at the context file's
+   widths. Do a keyboard pass and take screenshots of what changed. The
+   commands and options are in
+   [references/process.md](references/process.md#verification).
+
+   The scripts measure sizes, colors and accessibility basics. Cards,
+   badges, copy and direction still need your judgment.
+
+   Close each pass in chat with the before-and-after counts from the
+   scripts' summaries and the few choices you made on purpose, with
+   reasons. A choice you can't justify was a default; go back.
 7. **Run the project's own tests** before any pull request, even if the user
    said to skip them during the design passes. Layout changes break tests
    in ways a visual check misses (a narrower container changes what loads,
    a renamed heading breaks a selector).
 8. **Before wrapping up**, list the open items from the pass log for the
    user, and any reminders they asked for at PR time.
-9. **Say what you decided.** Close each pass with the few deliberate choices
-   and why. A choice you can't justify was a default; go back.
 
-## Defaults worth keeping
+## Rules in brief
 
-These are the house rules that mattered most. Full list, with sources, in
+A summary of the house rules. The full list, with sources, is in
 [references/rules.md](references/rules.md).
 
 - **Use the framework's type scale only.** No hand-set font sizes, letter
@@ -97,11 +95,12 @@ These are the house rules that mattered most. Full list, with sources, in
 - **Copy names things.** No marketing verbs, no leaked internals. Buttons
   name the action.
 - **Charts have their numbers in text**, never only in a tooltip.
-- **Accessibility is a defect class**, not polish: focus rings, keyboard
-  order, one h1, keyboard-reachable scroll regions, no sideways scroll at
-  320px.
+- **Accessibility failures are defects**, fixed in the same passes as the
+  rest: focus rings, keyboard order, one h1, keyboard-reachable scroll
+  regions, no sideways scroll at 320px.
 
 ## Lessons from practice
 
-Hard-won specifics are in [references/process.md](references/process.md#lessons).
-Read them before a first pass on a new project.
+Things that went wrong or took a second try on earlier cleanups are in
+[references/process.md](references/process.md#lessons). Read them before a
+first pass on a new project.

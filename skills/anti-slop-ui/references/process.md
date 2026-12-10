@@ -2,15 +2,15 @@
 
 ## Working with the user
 
-- **Interim commits are cheap insurance.** After a big pass, offer a commit
-  (and push, if the user wants a baseline) so there's something to return
-  to. Commit and push only when asked.
+- **Offer a commit after each big pass** (and a push, if the user wants a
+  baseline) so there's something to return to. Commit and push only when
+  asked.
 - **Deferred is not forgotten.** When the user sets a question aside, add it
   to the pass log's Open items at once, and list the open items again before
   the branch is wrapped up or its PR is opened.
-- **Review lists are the best input.** When the user sends numbered notes,
-  mirror them as checklist entries under a new pass heading and close each
-  one with what changed, in one or two sentences.
+- **Turn review lists into checklist entries.** When the user sends
+  numbered notes, mirror them under a new pass heading and close each one
+  with what changed, in one or two sentences.
 - **Offer research, not opinions, on contested patterns.** For example,
   joined "segmented" button groups vs. radio buttons: summarize what design
   systems and usability research say, with links, and log the question as an
@@ -18,10 +18,10 @@
 
 ## Audit report
 
-Post this in chat after the audit (protocol step 4), before any edit. It
-is for deciding what to fix first, so keep it to about one screen; the pass
-log holds the full list. Build it from the scripts' summaries, not from
-memory.
+Post this in chat after the audit (the protocol's "Report the audit"
+step), before any edit. It is for deciding what to fix first, so keep it
+to about one screen; the pass log holds the full list. Build it from the
+scripts' summaries, not from memory.
 
 1. **Headline.** One or two sentences: how far the site is from its context
    file, and the single biggest problem.
@@ -85,19 +85,19 @@ these; `audit-css.js --summary` prints only its summary.
   context file as `--tokens`, including chart and map palettes. With
   `--allow-vars`, a value that only names a token (`$size-5`,
   `var(--size-5)`, `TEXT_SIZE`) passes; without it, any size in a component
-  is reported, which is the rule as written. Mark a deliberate exception
-  with an `anti-slop: allow` comment that says why. It can't see sizes in
+  is reported, which is the rule as written. Comment lines are skipped.
+  Mark a deliberate exception with an `anti-slop: allow` comment that says
+  why. It can't see sizes in
   nested chart options (Plotly's `font: { size: 12 }`), so check chart code
   by hand too.
-
 - `audit-text.js` reports horizontal overflow, text elements wider than the
-  line-length cap (default 65ch, `--measure=70`), and text under the body
-  size (default 20px, `--min=16`). With `--sizes`, the type scale's steps
-  as rendered in px, it also reports any text at a size the scale doesn't
-  have, which catches sizes from inline styles and third-party widgets that
-  a source scan misses. `--ignore=.wordmark` skips elements exempt from the
-  scale. SVG text is checked separately with `--svg`, since chart labels
-  follow the same floor and scale.
+  line-length cap (default 65ch; set with `--measure`), and text under the
+  body size (default 20px; set with `--min`). With `--sizes`, the type
+  scale's steps as rendered in px, it also reports any text at a size the
+  scale doesn't have, which catches sizes from inline styles and
+  third-party widgets that a source scan misses. `--ignore=.wordmark` skips
+  elements exempt from the scale. SVG text is checked separately with
+  `--svg`, since chart labels follow the same floor and scale.
 - `axe.js` needs `axe-core` installed (`npm i -D axe-core`, or point
   `AXE_PATH` at a copy). It prints violations by impact.
 - **Keyboard pass:** tab through each page. Every stop needs a visible focus
