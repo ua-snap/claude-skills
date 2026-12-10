@@ -35,10 +35,11 @@ skill itself; nothing links here, so Claude doesn't load this file.
    files, page widths, dev server command and pages to audit.
 
 4. **Review the draft before anything else.** It starts from how the site
-   looks now, which may be the problem: grey text or a small body size is a
-   fact about the site, not a target. Change any value you want to be
-   different, and write the visual direction yourself, in one sentence
-   about something you can see. Every later decision reads from this file.
+   looks now, and that may be the problem: grey text or a small body size
+   in the draft describes the site as it is. Change any value you want to
+   be different, and write the visual direction yourself, in one sentence
+   about something you can see. Claude takes every later value from this
+   file.
 
 5. **Ask for the audit**, for example "Run the anti-slop audit." Claude
    runs the scripts, reviews each page, and reports the hotspots in chat.
@@ -78,14 +79,19 @@ findings apart from judgment calls.
 
 Each rule in [references/rules.md](references/rules.md) carries a tag
 naming its source: "LLM UI Smells & How to Avoid Them", a gist by birep;
-the `anti-slop-design` Claude Code skill by Feranmi; or a house rule of
-our own. The legend is at the top of rules.md.
+the `anti-slop-design` Claude Code skill by Feranmi; the
+`antislop-copywriting` skill by Miqdad Badjuber; or a house rule of our
+own. The legend is at the top of rules.md.
 
-Most rules cite at least one outside source. No text is copied from either:
-the gist has no license, so only its ideas are restated in new words; the
-skill is MIT-licensed, but is cited rather than copied. Projects that adopt
-the checklist keep the tags, so the credit travels with it. Authors, links,
-licenses and pinned versions are in [CREDITS.md](CREDITS.md).
+Most rules cite at least one outside source, and none of their text is
+copied. The gist has no license, so only its ideas are restated, in new
+words. The two skills are MIT-licensed and are cited by name. Projects that
+adopt the checklist keep the tags, so each rule keeps its credit. Authors,
+links, licenses and pinned versions are in [CREDITS.md](CREDITS.md).
+
+If either skill is installed alongside this one, Claude uses
+`anti-slop-design` for more depth on design and `antislop-copywriting` for
+the copy pass.
 
 ## What the scripts check, and what they don't
 
@@ -105,8 +111,8 @@ that Claude, or you, makes against the checklist.
 ## Running the scripts yourself
 
 The commands, what each script needs, and its options are in
-[references/process.md](references/process.md#verification). In short: the
-source scan needs nothing installed; the page audits need the project's dev
+[references/process.md](references/process.md#verification). The source
+scan needs nothing installed; the page audits need the project's dev
 server, Playwright and Node 20 or later. The values for `--tokens`,
 `--sizes` and `--ignore` come from the project's
 `docs/anti-slop-context.md`.

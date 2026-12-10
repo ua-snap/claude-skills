@@ -1,8 +1,8 @@
 # Credits and licenses
 
 This skill is our own writing, MIT-licensed with the rest of this
-repository. It builds on two outside works. Neither is copied here; both are
-cited by name and section, and readers are sent to the originals.
+repository. It builds on three outside works. None of their text is copied
+here; each is cited by name and section, with a link to the original.
 
 ## "LLM UI Smells & How to Avoid Them"
 
@@ -15,8 +15,9 @@ cited by name and section, and readers are sent to the originals.
   smells as [G §n] ("Smell n") and its section 1, "The Core Philosophy: The
   Motivated Move", as [G core], and restate its ideas in our own words. The
   numbers refer to the pinned revision; if the gist changes, check them
-  before updating the pin. Read the gist for the author's own explanation;
-  its "motivated move" test is the core of this skill.
+  before updating the pin. The first of this skill's two tests, the
+  motivated-move test, comes from this gist; read it for the author's own
+  explanation.
 
 ## anti-slop-design (Claude Code skill)
 
@@ -28,6 +29,18 @@ cited by name and section, and readers are sent to the originals.
   the skill's reference modules as [S nn] and its pre-emit gates as
   [S Gate n].
 
-If a later version of this skill copies text from either source, add the
-copied passage's origin here and, for MIT material, include the full MIT
+## antislop-copywriting (Claude Code skill)
+
+- **Author:** Miqdad Badjuber, <https://github.com/miqdadbadjuber>
+- **Source:** `skills/antislop-copywriting/SKILL.md` in
+  <https://github.com/miqdadbadjuber/anti-slop> (commit `3c9effa`,
+  2026-11-26, was the version used; listed as v1.0.2 at
+  <https://skills-hub.ai/skills/anti-slop-antislop-copywriting>)
+- **License:** MIT, "Copyright (c) 2026 Miqdad Badjuber (antislop)". This
+  skill doesn't copy its text. The copy rules cite its patterns by name as
+  [C: name]. It is designed to load with that repository's core file,
+  `antislop.md`; only the copywriting patterns are cited here.
+
+If a later version of this skill copies text from any of these sources, add
+the copied passage's origin here and, for MIT material, include the full MIT
 notice next to it.

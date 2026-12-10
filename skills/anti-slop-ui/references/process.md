@@ -2,19 +2,19 @@
 
 ## Working with the user
 
-- **Offer a commit after each big pass** (and a push, if the user wants a
-  baseline) so there's something to return to. Commit and push only when
+- After a big pass, offer a commit, and a push if the user wants a
+  baseline, so there's something to return to. Commit and push only when
   asked.
-- **Deferred is not forgotten.** When the user sets a question aside, add it
-  to the pass log's Open items at once, and list the open items again before
-  the branch is wrapped up or its PR is opened.
-- **Turn review lists into checklist entries.** When the user sends
-  numbered notes, mirror them under a new pass heading and close each one
-  with what changed, in one or two sentences.
-- **Offer research, not opinions, on contested patterns.** For example,
-  joined "segmented" button groups vs. radio buttons: summarize what design
-  systems and usability research say, with links, and log the question as an
-  open item rather than redesigning on taste.
+- When the user sets a question aside, add it to the pass log's Open items
+  right away. List the open items again before the branch is wrapped up or
+  its pull request is opened.
+- When the user sends numbered review notes, copy them into the pass log as
+  checklist entries under a new pass heading. Close each one with a
+  sentence or two on what changed.
+- On a contested pattern, such as joined segmented button groups versus
+  radio buttons, summarize what design systems and usability research say,
+  with links. Log the question as an open item, and don't redesign on
+  taste.
 
 ## Audit report
 
@@ -87,9 +87,8 @@ these; `audit-css.js --summary` prints only its summary.
   `var(--size-5)`, `TEXT_SIZE`) passes; without it, any size in a component
   is reported, which is the rule as written. Comment lines are skipped.
   Mark a deliberate exception with an `anti-slop: allow` comment that says
-  why. It can't see sizes in
-  nested chart options (Plotly's `font: { size: 12 }`), so check chart code
-  by hand too.
+  why. The scan can't see sizes in nested chart options (Plotly's
+  `font: { size: 12 }`), so check chart code by hand too.
 - `audit-text.js` reports horizontal overflow, text elements wider than the
   line-length cap (default 65ch; set with `--measure`), and text under the
   body size (default 20px; set with `--min`). With `--sizes`, the type
@@ -111,44 +110,46 @@ these; `audit-css.js --summary` prints only its summary.
 
 ## Lessons
 
-Specific things that went wrong or took a second try, so they don't again.
+Things that went wrong or took a second try on earlier cleanups.
 
-- **Line-length caps belong on text elements, not wrappers.** A cap on
-  `.content` or a page wrapper also squeezes the tables and charts inside.
-  Cap `p`, `li`, `dt`, `dd`, `figcaption`, `blockquote` once, globally, and
-  remove the scattered per-component caps.
-- **A rule drawn on a capped paragraph shrinks with it.** Put the border on
+- Put line-length caps on text elements. A cap on `.content` or a page
+  wrapper also squeezes the tables and charts inside it. Cap `p`, `li`,
+  `dt`, `dd`, `figcaption` and `blockquote` once, globally, and remove the
+  per-component caps.
+- A rule drawn on a capped paragraph shrinks with it, so put the border on
   a wrapping `<div>`.
-- **Page width is a three-way choice.** A narrow column under a full-width
-  navbar reads as cramped; full-width fluid reads as sprawling and makes
-  lists look stretched. A wider centered column with left-aligned text
-  worked. Ask before centering text itself.
-- **Size inputs from the data.** Before narrowing a search box, fetch the
-  real list and measure its longest label in the actual font. Let the
-  suggestion list grow wider than the input (`width: max-content`,
-  `min-width` = input, `max-width` = viewport minus margin), align it to
-  the input's start edge, and let long names wrap on phones.
-- **Screenshots used as previews**: take them at the width where content
-  doesn't wrap, at 2x, then show them smaller in a fixed-ratio frame that
-  fades out. Write full alt text with the numbers. Retake after any change
-  to the thing pictured, and trim stray edges (section rules) from the crop.
-- **Grids of six read better as 3 × 2** than as an auto-fill grid that turns
-  into one long row on wide screens.
-- **Definition lists**: a two-column grid (term left, answer right) with one
-  row of column labels reads cleaner than a quote-style bar or rules between
-  items. Keep a repeated prefix ("Answered by:") for screen readers and
-  phones; hide it visually where the column label shows.
-- **Charts at body size need room.** Measure label widths for margins; on
-  phones, move line-end labels into a key above the plot; put a label that
-  won't fit inside its shape into the legend instead.
-- **Wide tables need a keyboard way in.** A directive or hook that adds
-  `tabindex="0"`, `role="region"` and an `aria-label` only while the content
-  overflows fixes axe's `scrollable-region-focusable`.
-- **Layout changes can break tests indirectly.** Wrapping a map page in a
-  narrower container meant fewer tiles loaded and a tile-count test failed.
-- **Vue/Vite: removing a component's `<style>` block** can leave the dev
-  server requesting the old style module ("expected '{'" Sass errors).
-  Restart the dev server.
-- **Automated keyboard tests can mislead.** Playwright's instant key-up can
-  defeat widgets that act on a `setTimeout(0)` after keydown; confirm by
-  hand before "fixing" a working control.
+- Page width took three tries. A narrow column under a full-width navbar
+  looked cramped, and full-width fluid looked sprawling and stretched lists
+  out. A wider centered column with left-aligned text worked. Ask before
+  centering the text itself.
+- Before narrowing a search box, fetch the real list and measure its
+  longest label in the actual font. Let the suggestion list grow wider than
+  the input (`width: max-content`, `min-width` set to the input's width,
+  `max-width` to the viewport minus a margin), align it to the input's
+  start edge, and let long names wrap on phones.
+- For screenshots used as previews, take them at a width where the content
+  doesn't wrap, at 2x, and show them smaller in a fixed-ratio frame that
+  fades out. Write full alt text that includes the numbers. Retake them
+  after any change to what they show, and crop out stray edges such as
+  section rules.
+- A grid of six items reads better as 3 × 2 than as an auto-fill grid,
+  which becomes one long row on wide screens.
+- For definition lists, a two-column grid (term on the left, answer on the
+  right) with one row of column labels reads more cleanly than a
+  quote-style bar or rules between items. Keep a repeated prefix such as
+  "Answered by:" for screen readers and phones, and hide it visually where
+  the column label shows.
+- Charts set at body size need more room. Size the margins from measured
+  label widths. On phones, move line-end labels into a key above the plot,
+  and move a label that won't fit inside its shape into the legend.
+- Wide tables need a way in by keyboard. A directive or hook that adds
+  `tabindex="0"`, `role="region"` and an `aria-label` only while the
+  content overflows fixes axe's `scrollable-region-focusable`.
+- Layout changes can break tests indirectly. Wrapping a map page in a
+  narrower container loaded fewer tiles, and a tile-count test failed.
+- In Vue with Vite, removing a component's `<style>` block can leave the
+  dev server requesting the old style module, and Sass reports
+  "expected '{'". Restart the dev server.
+- Automated keyboard tests can mislead. Playwright releases keys instantly,
+  which can defeat widgets that act in a `setTimeout(0)` after keydown.
+  Confirm by hand before changing a control that works.
