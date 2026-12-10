@@ -2,8 +2,6 @@
 name: anti-slop-ui
 description: Review and fix a web front end so it stops reading as generic AI-generated design ("AI slop"), using a house checklist, a per-project context file, a running pass log with open items, and scripted audits (overflow, line length, minimum text size, axe-core). Use when asked to audit or clean up a site's design, remove AI slop, apply the anti-slop checklist, run a design review pass, or work through a list of design review notes on an existing site.
 license: MIT
-metadata:
-  version: "1.1.0"
 ---
 
 # Anti-slop UI review

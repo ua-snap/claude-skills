@@ -1,8 +1,8 @@
 # anti-slop-ui
 
 A Claude Code skill for reviewing and fixing a web front end so it stops
-looking like generic AI-generated design. Version and license are in the
-[SKILL.md](SKILL.md) frontmatter.
+looking like generic AI-generated design. MIT-licensed, like the rest of
+this repository.
 
 This page is for people. Claude reads [SKILL.md](SKILL.md), which is the
 skill itself; nothing links here, so Claude doesn't load this file.
@@ -99,8 +99,6 @@ find a problem, so they can gate a script or CI step. Their options are listed a
 `--tokens`, `--sizes` and `--ignore` come from the project's
 `docs/anti-slop-context.md`.
 
-## Versions
+## Installing
 
-Versions follow semantic versioning. Releases are tagged
-`anti-slop-ui/vX.Y.Z`; see the [repository README](../../README.md) for
-installing or pinning one.
+See the [repository README](../../README.md).
