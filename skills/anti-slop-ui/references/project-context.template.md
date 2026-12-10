@@ -17,10 +17,14 @@ the checklist that has a `{value}` reads it from here. Date changes.
 
 - **CSS framework / type system:** <e.g. Bulma 1, Tailwind, design tokens>
 - **Allowed size steps:** <e.g. `is-1` … `is-5`, `is-size-1` … `is-size-5`>
+- **The same steps as rendered, in px:** <e.g. 20, 24, 32, 40, 48>; passed
+  to `audit-text.js --sizes`
 - **Body size (the floor):** <e.g. 1.25rem / 20px>, set in <file and
   variable names>
 - **Lede size:** <one step above body>
 - **Family:** <one family; wordmark face if any>
+- **Elements exempt from the scale:** <e.g. `.wordmark`>; passed to
+  `audit-text.js --ignore`
 - **Line length cap:** <e.g. 65ch>
 
 ## Color
@@ -28,13 +32,16 @@ the checklist that has a `{value}` reads it from here. Date changes.
 - **Text:** <hex> **Rules:** <hex> **Shade:** <hex>
 - **Actions / links:** <hex(es)>
 - **Data colors and their meaning:** <e.g. warm = warmer, cool = cooler>
-- **Where tokens live:** <files>
+- **Where tokens live:** <files where the type scale and palette are
+  defined, including chart and map palettes>; passed to
+  `audit-css.js --tokens`
 
 ## Layout
 
 - **Page column:** <e.g. centered 1152px on the home page, 960px on text
   pages>
-- **Widths to check:** 375, 768, 1024, 1440
+- **Widths to check:** 375, 768, 1024, 1440 (the scripts' default; change
+  with `--widths`), plus 320 for the no-sideways-scroll rule
 
 ## Verification
 

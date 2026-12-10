@@ -16,21 +16,88 @@
   systems and usability research say, with links, and log the question as an
   open item rather than redesigning on taste.
 
+## Audit report
+
+Post this in chat after the audit (protocol step 4), before any edit. It
+is for deciding what to fix first, so keep it to about one screen; the pass
+log holds the full list. Build it from the scripts' summaries, not from
+memory.
+
+1. **Headline.** One or two sentences: how far the site is from its context
+   file, and the single biggest problem.
+2. **Hotspots**, worst first: a table with where (page, component or file),
+   what's wrong there, how many findings, and the worst severity. A hotspot
+   is a place where findings cluster; five to eight rows, with the rest
+   grouped as "everything else". Rank by severity, then by count.
+3. **By theme.** One line each for type, color, layout, copy, charts and
+   accessibility: the measured count and the number of judgment findings.
+4. **Measured or judged.** Measured findings name the script and the file
+   and line, or the page and width. Judgment findings name the rule, with
+   its source tag, and the element. Never present a judgment call as a
+   measurement.
+5. **Proposed passes**, in order, each with what it fixes and roughly how
+   big it is. Then the questions only the user can settle: context values
+   that are missing or inferred, contested patterns, findings that would
+   change a rule.
+
+Severity, highest first:
+
+- **Blocker:** axe critical or serious, sideways scroll, a keyboard trap,
+  contrast under 4.5:1.
+- **High:** text under the body size, data only in a tooltip, missing focus
+  rings, body copy past the line-length cap.
+- **Medium:** type or color off the scale or set by hand, generic patterns
+  (card grids, badges, eyebrow labels, centered hero, marketing copy).
+- **Low:** polish: balance, alignment, spacing.
+
+End by asking which pass to start with.
+
 ## Verification
 
-Run these on every page the pass touched, against a running dev server, at
-375, 768 and 1440px. Both scripts use Playwright from the project's own
-`node_modules`:
+First scan the source for type and color set by hand. This needs no
+server and no dependencies:
 
 ```bash
-NODE_PATH=$PWD/node_modules node <skill>/scripts/audit-text.js http://localhost:3000 / /about /report/123
+node <skill>/scripts/audit-css.js src --tokens=src/styles/tokens.scss --allow-vars
+```
+
+Then run the page audits on every page the pass touched (every page, for
+the audit's baseline), against a running dev server, at the widths in the
+context file (375, 768, 1024 and 1440px unless the project says otherwise;
+both scripts default to these). Add one run at `--widths=320` for the
+no-sideways-scroll rule. Both use Playwright from the project's own
+`node_modules` (current Playwright needs Node 20 or later):
+
+```bash
+NODE_PATH=$PWD/node_modules node <skill>/scripts/audit-text.js http://localhost:3000 / /about /report/123 --sizes=20,24,32,40,48
 NODE_PATH=$PWD/node_modules node <skill>/scripts/axe.js http://localhost:3000 / /about /report/123
 ```
 
+Each script ends with a summary that ranks what it found: files by type
+and color findings, pages by findings, axe rules by impact and number of
+elements. The audit report and the before-and-after counts come from
+these; `audit-css.js --summary` prints only its summary.
+
+- `audit-css.js` reports `font-size`, `letter-spacing`, `line-height` and
+  `font` shorthand with a size, in stylesheets, `<style>` blocks, `style`
+  attributes and chart code (`.attr('font-size', 12)`, `fontSize: 12`),
+  plus hex colors outside the token files. Pass the token files from the
+  context file as `--tokens`, including chart and map palettes. With
+  `--allow-vars`, a value that only names a token (`$size-5`,
+  `var(--size-5)`, `TEXT_SIZE`) passes; without it, any size in a component
+  is reported, which is the rule as written. Mark a deliberate exception
+  with an `anti-slop: allow` comment that says why. It can't see sizes in
+  nested chart options (Plotly's `font: { size: 12 }`), so check chart code
+  by hand too.
+
 - `audit-text.js` reports horizontal overflow, text elements wider than the
   line-length cap (default 65ch, `--measure=70`), and text under the body
-  size (default 20px, `--min=16`). SVG text is checked separately with
-  `--svg`, since chart labels follow the same floor.
+  size (default 20px, `--min=16`). With `--sizes`, the type scale's steps
+  as rendered in px, it also reports any text at a size the scale doesn't
+  have, which catches sizes from inline styles and third-party widgets that
+  a source scan misses. `--ignore=.wordmark` skips elements exempt from the
+  scale. SVG text is checked separately with `--svg`, since chart labels
+  follow the same floor and scale.
 - `axe.js` needs `axe-core` installed (`npm i -D axe-core`, or point
   `AXE_PATH` at a copy). It prints violations by impact.
 - **Keyboard pass:** tab through each page. Every stop needs a visible focus

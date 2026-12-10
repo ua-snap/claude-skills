@@ -3,7 +3,7 @@ name: anti-slop-ui
 description: Review and fix a web front end so it stops reading as generic AI-generated design ("AI slop"), using a house checklist, a per-project context file, a running pass log with open items, and scripted audits (overflow, line length, minimum text size, axe-core). Use when asked to audit or clean up a site's design, remove AI slop, apply the anti-slop checklist, run a design review pass, or work through a list of design review notes on an existing site.
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Anti-slop UI review
@@ -18,7 +18,8 @@ It grew out of a cleanup of a climate-data web app (see
 draws on two outside sources, credited in [CREDITS.md](CREDITS.md):
 
 - **[G]** "LLM UI Smells & How to Avoid Them", a gist by birep. Cited as
-  [G §n] for its numbered smells. Linked, not copied.
+  [G §n] for its numbered smells and [G core] for its motivated-move test.
+  Linked, not copied.
 - **[S]** the `anti-slop-design` Claude Code skill by Feranmi (MIT). Cited as
   [S nn] for its reference modules and [S Gate n] for its pre-emit
   checklist. If that skill is installed, load its modules for depth; this
@@ -27,7 +28,7 @@ draws on two outside sources, credited in [CREDITS.md](CREDITS.md):
 ## The one test
 
 For every visual element, ask: does it show state, hierarchy or a next step
-for *this* product's users? If not, remove it. [G §1] Then remove the logo:
+for *this* product's users? If not, remove it. [G core] Then remove the logo:
 could the page be anyone's? [S Gate 2]
 
 ## Protocol
@@ -44,25 +45,38 @@ could the page be anyone's? [S Gate 2]
    keep the source tags, date each house decision). `docs/design-cleanup-checklist.md`
    is the pass log: one section per pass, each change as a checked box,
    and an **Open items** section of unchecked boxes for anything deferred.
-3. **Audit before editing.** Go page by page against the rules. Write
-   findings into the pass log as you go, so the user can see the plan.
-4. **Fix in passes**, one theme per pass (type, color, layout, copy, charts,
+3. **Audit before editing.** Run the scripts from step 6 first, as a
+   baseline, then go page by page against the rules for what they can't
+   measure. Write every finding into the pass log as you go.
+4. **Report the audit in chat, then stop.** Before changing anything, give
+   the user a short report of where the problems cluster: the hotspots
+   ranked, measured findings kept apart from judgment calls, a proposed
+   order of passes, and the decisions only they can make. The format is in
+   [references/process.md](references/process.md#audit-report). Then ask
+   which pass to start with, and wait. If the user said up front not to
+   wait, still post the report, then begin with the first pass.
+5. **Fix in passes**, one theme per pass (type, color, layout, copy, charts,
    accessibility). When the user hands over a review list, treat each item
    as a checklist entry; if an item conflicts with an earlier rule, change
    the rule in the checklist rather than leaving the two in conflict.
-5. **Verify with scripts, not eyes alone.** See
+6. **Verify with scripts, not eyes alone.** See
    [references/process.md](references/process.md#verification). At minimum:
-   [scripts/audit-text.js](scripts/audit-text.js) (no horizontal overflow,
-   no copy past the line-length cap, nothing under the body size) and
-   [scripts/axe.js](scripts/axe.js) (no serious violations) on every page at
-   375, 768 and 1440px; a keyboard pass; screenshots of what changed.
-6. **Run the project's own tests** before any pull request, even if the user
+   [scripts/audit-css.js](scripts/audit-css.js) on the source (no type sizes
+   or hex colors set by hand outside the token files);
+   [scripts/audit-text.js](scripts/audit-text.js) with `--sizes` (no
+   horizontal overflow, no copy past the line-length cap, nothing under the
+   body size or off the type scale) and [scripts/axe.js](scripts/axe.js) (no
+   serious violations) on every page at 375, 768, 1024 and 1440px; a keyboard
+   pass; screenshots of what changed. The scripts check sizes and colors,
+   not judgment: cards, badges, copy and direction still need your review.
+   Close each pass with the counts before and after, from the summaries.
+7. **Run the project's own tests** before any pull request, even if the user
    said to skip them during the design passes. Layout changes break tests
    in ways a visual check misses (a narrower container loads fewer map tiles,
    a renamed heading breaks a selector).
-7. **Before wrapping up**, list the open items from the pass log for the
+8. **Before wrapping up**, list the open items from the pass log for the
    user, and any reminders they asked for at PR time.
-8. **Say what you decided.** Close each pass with the few deliberate choices
+9. **Say what you decided.** Close each pass with the few deliberate choices
    and why. A choice you can't justify was a default; go back.
 
 ## Defaults worth keeping

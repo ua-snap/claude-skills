@@ -8,9 +8,14 @@ cited by name and section, and readers are sent to the originals.
 
 - **Author:** birep, <https://github.com/birep>
 - **Source:** <https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb>
+  (revision `3a763f1`, 2026-11-13, was the version used:
+  <https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb/3a763f1c06cd710e21c7d5966256ac6ac8809e2c>)
 - **License:** none stated. With no license, the author keeps all rights, so
-  nothing from the gist is reproduced here. The rules cite it as [G §n]
-  ("Smell n") and restate its ideas in our own words. Read the gist for the
+  nothing from the gist is reproduced here. The rules cite its numbered
+  smells as [G §n] ("Smell n") and its section 1, "The Core Philosophy:
+  The Motivated Move", as [G core], and restate its ideas in our own words.
+  The numbers refer to the pinned revision; if the gist changes, check them
+  before updating the pin. Read the gist for the
   author's own explanation; its "motivated move" test is the core of this
   skill.
 

@@ -5,11 +5,12 @@ This repo is for common, application-agnostic Claude skills.
 
 | Skill | Version | What it does |
 |---|---|---|
-| [anti-slop-ui](skills/anti-slop-ui/SKILL.md) | 1.0.0 | Review and fix a web front end so it stops reading as generic AI-generated design: house checklist, project context, pass log, scripted audits. |
+| [anti-slop-ui](skills/anti-slop-ui/README.md) | 1.1.0 | Review and fix a web front end so it stops reading as generic AI-generated design: house checklist, project context, pass log, scripted audits. |
 
-Each skill lives in `skills/<name>/` with a `SKILL.md`, its version in the
-frontmatter (`metadata.version`), a `CHANGELOG.md`, and a `CREDITS.md` for
-any outside work it draws on. Releases are tagged `<name>/vX.Y.Z`.
+Each skill lives in `skills/<name>/` with a `SKILL.md` (what Claude reads),
+its version in the frontmatter (`metadata.version`), a `README.md` (an
+overview for people), and a `CREDITS.md` for any outside work it draws on.
+Releases are tagged `<name>/vX.Y.Z`.
 
 ## Using a skill locally
 

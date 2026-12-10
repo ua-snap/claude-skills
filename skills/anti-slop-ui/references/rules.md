@@ -3,7 +3,8 @@
 Copy this into a project as `docs/anti-slop-checklist.md` and adapt it. A
 "no" on any item is a reason to change the work, not to explain it away.
 
-Tags: **[G §n]** = smell n in the "LLM UI Smells" gist; **[S nn]** = module
+Tags: **[G §n]** = smell n in the "LLM UI Smells" gist, **[G core]** = its
+section 1, the motivated-move test; **[S nn]** = module
 nn of the `anti-slop-design` skill, **[S Gate n]** = its pre-emit gate n;
 **[H]** = a house rule (date each one when a project adopts or changes it).
 See [../CREDITS.md](../CREDITS.md). Values in `{braces}` come from the
@@ -20,7 +21,8 @@ project's `docs/anti-slop-context.md`.
 
 - [ ] **The framework's type system only.** Sizes and weights come from its
       classes or tokens. No `font-size`, `letter-spacing` or `line-height`
-      in component CSS. [H]
+      in component CSS. Checked by `audit-css.js` (source) and
+      `audit-text.js --sizes` (rendered). [H]
 - [ ] **Never set a size by hand** (`0.85rem` for a label, `1.2rem` for a
       lede). To stand out, go up a step. To recede, move it or group it. [H]
 - [ ] **Nothing smaller than {body size}.** Set the body size once in the
@@ -50,7 +52,7 @@ project's `docs/anti-slop-context.md`.
 ## Color
 
 - [ ] **A small named palette** in shared tokens; no new hex values in
-      components. [H, S 03]
+      components. Checked by `audit-css.js`. [H, S 03]
 - [ ] **Color belongs to the data** where there is data; keep data colors out
       of the interface. [H]
 - [ ] **No purple/indigo defaults, gradients, glow or blur** as decoration.
@@ -123,7 +125,7 @@ project's `docs/anti-slop-context.md`.
 ## Before merging
 
 - [ ] Checked at 375, 768, 1024 and 1440px. [S Gate 5]
-- [ ] Motivated-move test on every decorative element. [G §1]
+- [ ] Motivated-move test on every decorative element. [G core]
 - [ ] Logo test. [S Gate 2]
 - [ ] The project's test suite passes, or its failures are known and
       pre-existing. [H]
