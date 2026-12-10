@@ -1,0 +1,96 @@
+---
+name: anti-slop-ui
+description: Review and fix a web front end so it stops reading as generic AI-generated design ("AI slop"), using a house checklist, a per-project context file, a running pass log with open items, and scripted audits (overflow, line length, minimum text size, axe-core). Use when asked to audit or clean up a site's design, remove AI slop, apply the anti-slop checklist, run a design review pass, or work through a list of design review notes on an existing site.
+license: MIT
+metadata:
+  version: "1.0.0"
+---
+
+# Anti-slop UI review
+
+A working method for taking an existing site from "looks generated" to "looks
+designed for its users". It is a checklist plus a way of working: decide the
+project's values once, audit against the rules, fix, verify with scripts, and
+keep a log of what was done and what is still open.
+
+It grew out of a cleanup of a climate-data web app (see
+[references/example-arctic-eds.md](references/example-arctic-eds.md)) and
+draws on two outside sources, credited in [CREDITS.md](CREDITS.md):
+
+- **[G]** "LLM UI Smells & How to Avoid Them", a gist by birep. Cited as
+  [G §n] for its numbered smells. Linked, not copied.
+- **[S]** the `anti-slop-design` Claude Code skill by Feranmi (MIT). Cited as
+  [S nn] for its reference modules and [S Gate n] for its pre-emit
+  checklist. If that skill is installed, load its modules for depth; this
+  skill doesn't need it.
+
+## The one test
+
+For every visual element, ask: does it show state, hierarchy or a next step
+for *this* product's users? If not, remove it. [G §1] Then remove the logo:
+could the page be anyone's? [S Gate 2]
+
+## Protocol
+
+1. **Find or write the project context.** Look for
+   `docs/anti-slop-context.md` in the project. If it's missing, copy
+   [references/project-context.template.md](references/project-context.template.md)
+   there and fill it in with the user: framework type scale, body size
+   (the floor), text color, palette, line length, container widths, and a
+   one-sentence visual direction. State any value you inferred. Every later
+   decision reads from this file, so values stop being re-decided.
+2. **Keep two files in the project.** `docs/anti-slop-checklist.md` holds the
+   project's rules (start from [references/rules.md](references/rules.md),
+   keep the source tags, date each house decision). `docs/design-cleanup-checklist.md`
+   is the pass log: one section per pass, each change as a checked box,
+   and an **Open items** section of unchecked boxes for anything deferred.
+3. **Audit before editing.** Go page by page against the rules. Write
+   findings into the pass log as you go, so the user can see the plan.
+4. **Fix in passes**, one theme per pass (type, color, layout, copy, charts,
+   accessibility). When the user hands over a review list, treat each item
+   as a checklist entry; if an item conflicts with an earlier rule, change
+   the rule in the checklist rather than leaving the two in conflict.
+5. **Verify with scripts, not eyes alone.** See
+   [references/process.md](references/process.md#verification). At minimum:
+   [scripts/audit-text.js](scripts/audit-text.js) (no horizontal overflow,
+   no copy past the line-length cap, nothing under the body size) and
+   [scripts/axe.js](scripts/axe.js) (no serious violations) on every page at
+   375, 768 and 1440px; a keyboard pass; screenshots of what changed.
+6. **Run the project's own tests** before any pull request, even if the user
+   said to skip them during the design passes. Layout changes break tests
+   in ways a visual check misses (a narrower container loads fewer map tiles,
+   a renamed heading breaks a selector).
+7. **Before wrapping up**, list the open items from the pass log for the
+   user, and any reminders they asked for at PR time.
+8. **Say what you decided.** Close each pass with the few deliberate choices
+   and why. A choice you can't justify was a default; go back.
+
+## Defaults worth keeping
+
+These are the house rules that mattered most. Full list, with sources, in
+[references/rules.md](references/rules.md).
+
+- **Use the framework's type scale only.** No hand-set font sizes, letter
+  spacing or line heights in component CSS.
+- **Body size is the floor.** Nothing smaller, anywhere, chart labels
+  included. Emphasis goes up a step; to make something recede, move or group
+  it, don't shrink it.
+- **No grey text** for "secondary" content. Order, spacing and headings do
+  that job. Every pair meets 4.5:1.
+- **Cap body copy at about 65ch**, set once on text elements (`p`, `li`,
+  `dt`, `dd`, `figcaption`, `blockquote`), so charts and tables keep their
+  width.
+- **Rules and spacing, not cards.** No grids of identical bordered boxes, no
+  alternating background bands, no centered badge-headline-two-buttons hero.
+- **Color belongs to the data** where the product has data.
+- **Copy names things.** No marketing verbs, no leaked internals. Buttons
+  name the action.
+- **Charts have their numbers in text**, never only in a tooltip.
+- **Accessibility is a defect class**, not polish: focus rings, keyboard
+  order, one h1, keyboard-reachable scroll regions, no sideways scroll at
+  320px.
+
+## Lessons from practice
+
+Hard-won specifics are in [references/process.md](references/process.md#lessons).
+Read them before a first pass on a new project.
