@@ -36,7 +36,6 @@ through a list of design notes, it:
 | [references/rules.md](references/rules.md) | The full checklist, every item tagged with its source |
 | [references/project-context.template.md](references/project-context.template.md) | Template for the project's `docs/anti-slop-context.md` |
 | [references/process.md](references/process.md) | Working with the user, verification, lessons learned |
-| [references/example-arctic-eds.md](references/example-arctic-eds.md) | The real cleanup this skill came from |
 | [scripts/audit-css.js](scripts/audit-css.js) | Scans the source for type sizes and hex colors set by hand outside the token files |
 | [scripts/audit-text.js](scripts/audit-text.js) | Checks rendered pages for sideways scroll, overlong lines, text under the body size or off the type scale |
 | [scripts/axe.js](scripts/axe.js) | Runs axe-core (WCAG A and AA) and reports violations by impact |

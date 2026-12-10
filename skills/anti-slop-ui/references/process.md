@@ -119,9 +119,9 @@ Specific things that went wrong or took a second try, so they don't again.
   remove the scattered per-component caps.
 - **A rule drawn on a capped paragraph shrinks with it.** Put the border on
   a wrapping `<div>`.
-- **Page width is a three-way choice.** A 960px column under a full-width
-  navbar reads as narrow; full-width fluid reads as sprawling and makes
-  lists look stretched. A centered ~1150px column with left-aligned text
+- **Page width is a three-way choice.** A narrow column under a full-width
+  navbar reads as cramped; full-width fluid reads as sprawling and makes
+  lists look stretched. A wider centered column with left-aligned text
   worked. Ask before centering text itself.
 - **Size inputs from the data.** Before narrowing a search box, fetch the
   real list and measure its longest label in the actual font. Let the

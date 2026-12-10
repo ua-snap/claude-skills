@@ -15,8 +15,10 @@ the checklist that has a `{value}` reads it from here. Date changes.
 
 ## Type
 
-- **CSS framework / type system:** <e.g. Bulma 1, Tailwind, design tokens>
-- **Allowed size steps:** <e.g. `is-1` … `is-5`, `is-size-1` … `is-size-5`>
+- **CSS framework / type system:** <the framework or token set that owns
+  type, e.g. Tailwind, Bootstrap, design tokens>
+- **Allowed size steps:** <the class or token names, e.g. `text-base` …
+  `text-4xl`, `fs-1` … `fs-6`, `--size-1` … `--size-6`>
 - **The same steps as rendered, in px:** <e.g. 20, 24, 32, 40, 48>; passed
   to `audit-text.js --sizes`
 - **Body size (the floor):** <e.g. 1.25rem / 20px>, set in <file and
@@ -38,8 +40,8 @@ the checklist that has a `{value}` reads it from here. Date changes.
 
 ## Layout
 
-- **Page column:** <e.g. centered 1152px on the home page, 960px on text
-  pages>
+- **Page column:** <width, centered or not, and whether it differs by page
+  type>
 - **Widths to check:** 375, 768, 1024, 1440 (the scripts' default; change
   with `--widths`), plus 320 for the no-sideways-scroll rule
 

@@ -11,9 +11,8 @@ designed for its users". It is a checklist plus a way of working: decide the
 project's values once, audit against the rules, fix, verify with scripts, and
 keep a log of what was done and what is still open.
 
-It grew out of a cleanup of a climate-data web app (see
-[references/example-arctic-eds.md](references/example-arctic-eds.md)) and
-draws on two outside sources, credited in [CREDITS.md](CREDITS.md):
+It grew out of a cleanup of a climate-data web app and draws on two
+outside sources, credited in [CREDITS.md](CREDITS.md):
 
 - **[G]** "LLM UI Smells & How to Avoid Them", a gist by birep. Cited as
   [G §n] for its numbered smells and [G core] for its motivated-move test.
@@ -70,7 +69,7 @@ could the page be anyone's? [S Gate 2]
    Close each pass with the counts before and after, from the summaries.
 7. **Run the project's own tests** before any pull request, even if the user
    said to skip them during the design passes. Layout changes break tests
-   in ways a visual check misses (a narrower container loads fewer map tiles,
+   in ways a visual check misses (a narrower container changes what loads,
    a renamed heading breaks a selector).
 8. **Before wrapping up**, list the open items from the pass log for the
    user, and any reminders they asked for at PR time.
