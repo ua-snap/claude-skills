@@ -1,6 +1,8 @@
 # Anti-slop project context
 
-Copy to `docs/anti-slop-context.md` in the project and fill in. Every rule in
+Copy to `docs/anti-slop-context.md` in the project and fill in. Claude can
+draft it from the site's current design; check every value marked
+inferred, since the current design may be what needs fixing. Every rule in
 the checklist that has a `{value}` reads it from here. Date changes.
 
 ## Product

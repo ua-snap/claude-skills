@@ -31,8 +31,13 @@ cover the logo: could the page be anyone's? [S Gate 2]
    [references/project-context.template.md](references/project-context.template.md)
    there and fill it in with the user: framework type scale, body size
    (the floor), text color, palette, line length, container widths, and a
-   one-sentence visual direction. State any value you inferred. Every later
-   decision reads from this file, so values stop being re-decided.
+   one-sentence visual direction. Draft the values from the site itself
+   (framework config, token files, rendered pages) and mark each one as
+   inferred. The file records what the site should be, so where a current
+   value breaks a rule (grey text, sizes set by hand), say so and propose a
+   target instead of copying it. Ask the user for the visual direction
+   rather than writing one. Every later decision reads from this file, so
+   values stop being re-decided.
 2. **Keep two files in the project.** `docs/anti-slop-checklist.md` holds
    the project's rules (start from [references/rules.md](references/rules.md),
    keep the source tags, date each house decision).

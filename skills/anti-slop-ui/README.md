@@ -7,26 +7,59 @@ this repository.
 This page is for people. Claude reads [SKILL.md](SKILL.md), which is the
 skill itself; nothing links here, so Claude doesn't load this file.
 
-## What it does
+## How to use it
 
-When you ask Claude to audit a site's design, clean up AI slop, or work
-through a list of design notes, it:
+1. **Install it once** by linking it into your personal skills folder
+   (other options are in the [repository README](../../README.md)):
 
-1. **Settles the project's values once** in `docs/anti-slop-context.md`
-   (type scale, body size, palette, line length, page widths, one sentence
-   of visual direction), so they stop being re-decided.
-2. **Keeps two files in your project:** `docs/anti-slop-checklist.md`, the
-   rules adapted to the project, and `docs/design-cleanup-checklist.md`, a
-   log of each pass with an Open items list.
-3. **Audits every page**, starting with the scripts as a baseline.
-4. **Reports the audit in chat and waits for you**: the hotspots ranked by
-   severity and count, measured findings apart from judgment calls, a
-   proposed order of passes, and the decisions only you can make.
-5. **Fixes in passes**, one theme at a time (type, color, layout, copy,
-   charts, accessibility), closing each with before-and-after counts.
-6. **Checks the work with scripts**, a keyboard pass, screenshots, and the
-   project's own tests before any pull request.
-7. **Ends by listing open items** and the choices it made, with reasons.
+   ```bash
+   ln -s ~/repos/claude-skills/skills/anti-slop-ui ~/.claude/skills/anti-slop-ui
+   ```
+
+2. **Get the site running.** Start its dev server. The page audits need
+   Node 20 or later and, in the project, Playwright and axe-core:
+
+   ```bash
+   npm i -D playwright axe-core && npx playwright install chromium
+   ```
+
+3. **Have Claude draft the project context from the current design.** In
+   Claude Code, in the project, ask something like:
+
+   > Use the anti-slop-ui skill to draft docs/anti-slop-context.md from
+   > this site's current design. Read the CSS framework config, token files
+   > and a few rendered pages, and mark every value you inferred.
+
+   Claude copies the [template](references/project-context.template.md)
+   and fills in the framework and type scale, body size, palette, token
+   files, page widths, dev server command and pages to audit.
+
+4. **Review the draft before anything else.** It starts from how the site
+   looks now, which may be the problem: grey text or a small body size is a
+   fact about the site, not a target. Change any value you want to be
+   different, and write the visual direction yourself, in one sentence
+   about something you can see. Every later decision reads from this file.
+
+5. **Ask for the audit**, for example "Run the anti-slop audit." Claude
+   runs the scripts, reviews each page, and reports the hotspots in chat.
+   It changes nothing yet.
+
+6. **Pick a pass.** Claude fixes one theme at a time and closes each pass
+   with before-and-after counts and the choices it made. Send corrections
+   or your own numbered review notes; they become checklist entries.
+
+7. **Wrap up.** Before a pull request, Claude runs the project's tests and
+   lists the open items. It commits and pushes only when you ask.
+
+## Files it keeps in your project
+
+- `docs/anti-slop-context.md`: the project's values, decided once.
+- `docs/anti-slop-checklist.md`: the rules, adapted to the project.
+- `docs/design-cleanup-checklist.md`: a log of each pass, with an Open
+  items list for anything deferred.
+
+The audit report ranks hotspots by severity and count, and keeps measured
+findings apart from judgment calls.
 
 ## What's in the folder
 
