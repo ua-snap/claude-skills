@@ -20,6 +20,9 @@
 // per kind, then a summary ranking pages by findings (each element counted
 // once across widths), for the audit report.
 //
+// A page that doesn't load with a 2xx status is reported as a failure, so a
+// mistyped path can't pass as a clean page.
+//
 // Exits 1 if anything is found, so it can gate a script or CI step.
 
 const { chromium } = require('playwright')
@@ -35,6 +38,26 @@ if (!base || paths.length === 0) {
   console.error('Usage: audit-text.js <base-url> <path> [path...] [--widths=375,768,1024,1440] [--measure=65] [--min=20] [--sizes=20,24,32] [--ignore=.wordmark] [--svg]')
   process.exit(2)
 }
+const spaced = paths.find(p => /\s/.test(p))
+if (spaced) {
+  console.error(`Path "${spaced}" contains a space. Pass each path as its own argument.`)
+  process.exit(2)
+}
+// Load a page. Returns null on a 2xx response, otherwise why it failed.
+// Waiting for the network to go quiet is best effort, so pages that poll
+// still get audited.
+const load = async (page, url) => {
+  try {
+    const res = await page.goto(url, { waitUntil: 'load', timeout: 30000 })
+    if (!res) return 'no response'
+    if (!res.ok()) return `HTTP ${res.status()}`
+  } catch (e) {
+    return e.message.split('\n')[0]
+  }
+  await page.waitForLoadState('networkidle', { timeout: 10000 }).catch(() => {})
+  return null
+}
+
 const widths = flag('widths', '375,768,1024,1440').split(',').map(Number)
 const measure = Number(flag('measure', 65))
 const minSize = Number(flag('min', 20))
@@ -46,7 +69,7 @@ const checkSvg = args.includes('--svg')
   const browser = await chromium.launch()
   let problems = 0
   const tally = new Map()
-  const entry = p => tally.get(p) || tally.set(p, { overflow: [], wide: new Set(), small: new Set(), offScale: new Set() }).get(p)
+  const entry = p => tally.get(p) || tally.set(p, { failed: [], overflow: [], wide: new Set(), small: new Set(), offScale: new Set() }).get(p)
   const show = (items, text) => {
     for (const x of items.slice(0, 5)) console.log(`     ${text}: ${x}`)
     if (items.length > 5) console.log(`     ... ${items.length - 5} more ${text}`)
@@ -54,7 +77,13 @@ const checkSvg = args.includes('--svg')
   for (const width of widths) {
     const page = await browser.newPage({ viewport: { width, height: 900 } })
     for (const path of paths) {
-      await page.goto(new URL(path, base).href, { waitUntil: 'networkidle' }).catch(() => {})
+      const failed = await load(page, new URL(path, base).href)
+      if (failed) {
+        problems += 1
+        entry(path).failed.push(width)
+        console.log(`FAIL ${width}px ${path}: page didn't load (${failed})`)
+        continue
+      }
       await page.evaluate(() => document.fonts.ready)
       await page.waitForTimeout(500)
       const r = await page.evaluate(
@@ -109,13 +138,14 @@ const checkSvg = args.includes('--svg')
   }
   await browser.close()
 
-  const rows = [...tally].map(([p, t]) => ({ p, t, n: t.wide.size + t.small.size + t.offScale.size + (t.overflow.length ? 1 : 0) }))
+  const rows = [...tally].map(([p, t]) => ({ p, t, n: t.wide.size + t.small.size + t.offScale.size + (t.overflow.length ? 1 : 0) + (t.failed.length ? 1 : 0) }))
     .filter(r => r.n).sort((a, b) => b.n - a.n)
   if (rows.length) {
     console.log('\nSummary by page, most findings first (elements counted once across widths):')
     const w = Math.max(...rows.map(r => r.p.length))
     for (const { p, t, n } of rows) {
       const parts = [
+        t.failed.length && `didn't load at ${t.failed.join(', ')}px`,
         t.overflow.length && `overflow at ${t.overflow.join(', ')}px`,
         t.small.size && `${t.small.size} too small`,
         t.wide.size && `${t.wide.size} too wide`,

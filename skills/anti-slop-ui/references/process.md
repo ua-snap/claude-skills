@@ -5,12 +5,12 @@
 - After a big pass, offer a commit, and a push if the user wants a
   baseline, so there's something to return to. Commit and push only when
   asked.
-- When the user sets a question aside, add it to the pass log's Open items
-  right away. List the open items again before the branch is wrapped up or
-  its pull request is opened.
-- When the user sends numbered review notes, copy them into the pass log as
-  checklist entries under a new pass heading. Close each one with a
-  sentence or two on what changed.
+- When the user sets a question aside, add it to the open items (in the
+  pass log, if the project has one) right away. List the open items again
+  before the branch is wrapped up or its pull request is opened.
+- When the user sends numbered review notes, copy them as checklist entries
+  under a new pass heading, in the pass log or the pass's report. Close
+  each one with a sentence or two on what changed.
 - On a contested pattern, such as joined segmented button groups versus
   radio buttons, summarize what design systems and usability research say,
   with links. Log the question as an open item, and don't redesign on
@@ -20,7 +20,8 @@
 
 Post this in chat after the audit (the protocol's "Report the audit"
 step), before any edit. It is for deciding what to fix first, so keep it
-to about one screen; the pass log holds the full list. Build it from the
+to about one screen. The full list goes in the pass log, or in the pull
+request description if the project has no pass log. Build it from the
 scripts' summaries, not from memory.
 
 1. **Headline.** One or two sentences: how far the site is from its context
@@ -89,6 +90,11 @@ these; `audit-css.js --summary` prints only its summary.
   Mark a deliberate exception with an `anti-slop: allow` comment that says
   why. The scan can't see sizes in nested chart options (Plotly's
   `font: { size: 12 }`), so check chart code by hand too.
+
+  White and black count as hand-set colors too. Use the framework's named
+  token where it has one (`$white`, `var(--white)`). If the project decides
+  plain white is fine in components, record that in the context file and
+  pass it with `--allow-hex=#fff,#ffffff`.
 - `audit-text.js` reports horizontal overflow, text elements wider than the
   line-length cap (default 65ch; set with `--measure`), and text under the
   body size (default 20px; set with `--min`). With `--sizes`, the type
@@ -98,7 +104,15 @@ these; `audit-css.js --summary` prints only its summary.
   elements exempt from the scale. SVG text is checked separately with
   `--svg`, since chart labels follow the same floor and scale.
 - `axe.js` needs `axe-core` installed (`npm i -D axe-core`, or point
-  `AXE_PATH` at a copy). It prints violations by impact.
+  `AXE_PATH` at a copy). It prints violations by impact, then lists the
+  items axe couldn't decide under "check by hand", by rule and element.
+  Look at those during the keyboard pass; contrast over an image or a
+  gradient is the usual one.
+- Both page audits fail a page that doesn't load with a 2xx status, and
+  reject a path that contains a space. Pass each path as its own argument.
+  A dev server that answers every path with its app shell can still return
+  200 for a mistyped path, so check that the pages audited are the ones
+  you meant.
 - **Keyboard pass:** tab through each page. Every stop needs a visible focus
   ring, nothing focused off screen, no traps, and order that follows the
   layout. Then try the interactions: skip link, search and its list, menus,
