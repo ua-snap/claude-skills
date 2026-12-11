@@ -10,7 +10,6 @@ the checklist that has a `{value}` reads it from here. Date changes.
 - **What it is, for whom:** <one line>
 - **What users are deciding when they use it:** <one line>
 - **One adjective for how it should feel:** <e.g. precise>
-- **One site it should not look like:** <name>
 - **Visual direction, one sentence about something you can see:** <e.g.
   "an engineering data sheet: one left edge, hairline rules, aligned
   digits, color only for data">

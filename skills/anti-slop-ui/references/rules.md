@@ -101,7 +101,8 @@ Authors, links and licenses are in [../CREDITS.md](../CREDITS.md). Values in
       sections such as "Overview" or "Final thoughts". [G §7]
       [C: Colon-Reveal Headings; Template Section Names]
 - [ ] Copy has no marketing verbs (elevate, unlock, seamless, empower) and
-      no "not just X, it's Y" sentences. [G §7, S 08]
+      no "not just X, it's Y" sentences. A word used in its technical sense
+      stays: "seamless" gridded data has no gaps. [G §7, S 08]
       [C: Empty AI Vocabulary; Negative Parallelism and Tailing Negations]
 - [ ] User-facing copy doesn't mention the stack, the build pipeline or the
       brief. [G §2]

@@ -6,7 +6,7 @@
 //
 // Usage (no dependencies):
 //   node audit-css.js <dir-or-file> [more...] [--tokens=path,path]
-//     [--allow-vars] [--no-hex] [--ext=.vue,.scss,...] [--summary]
+//     [--allow-vars] [--no-hex] [--allow-hex=#fff,...] [--ext=.vue,.scss,...] [--summary]
 //
 // --tokens      files or folders where the type scale and palette are
 //               defined (framework config, token or variables files);
@@ -15,6 +15,9 @@
 //               var(--size-5), theme(...), or a JS identifier such as
 //               tokens.size5), so components may use the scale's own names
 // --no-hex      skip the hex color check
+// --allow-hex   hex values the project has decided to allow in components,
+//               such as --allow-hex=#fff,#ffffff,#000 for plain white and
+//               black. Prefer the framework's named token where it has one.
 // --ext         file types to scan (default: the common style, markup and
 //               script types)
 // --summary     print only the summary: files ranked by findings, split
@@ -41,13 +44,14 @@ const flag = (name, fallback) => {
 const list = s => s.split(',').map(x => x.trim()).filter(Boolean)
 const roots = args.filter(a => !a.startsWith('--'))
 if (roots.length === 0) {
-  console.error('Usage: audit-css.js <dir-or-file> [more...] [--tokens=path,path] [--allow-vars] [--no-hex] [--ext=.vue,.scss,...] [--summary]')
+  console.error('Usage: audit-css.js <dir-or-file> [more...] [--tokens=path,path] [--allow-vars] [--no-hex] [--allow-hex=#fff,...] [--ext=.vue,.scss,...] [--summary]')
   process.exit(2)
 }
 const tokens = list(flag('tokens', '')).map(p => path.resolve(p))
 const allowVars = args.includes('--allow-vars')
 const checkHex = !args.includes('--no-hex')
 const summaryOnly = args.includes('--summary')
+const allowHex = new Set(list(flag('allow-hex', '')).map(h => h.toLowerCase()))
 const exts = new Set(list(flag('ext', '.css,.scss,.sass,.less,.styl,.vue,.svelte,.astro,.html,.jsx,.tsx,.js,.ts,.mjs')))
 const skipDirs = new Set(['node_modules', '.git', 'dist', 'build', 'coverage', '.nuxt', '.next', '.output',
   '.svelte-kit', 'vendor', 'test', 'tests', '__tests__', 'e2e', 'playwright-report', 'test-results'])
@@ -114,7 +118,7 @@ for (const file of files) {
     }
     if (checkHex) {
       for (const m of line.matchAll(HEX)) {
-        if (NOT_A_COLOR.test(line.slice(0, m.index))) continue
+        if (NOT_A_COLOR.test(line.slice(0, m.index)) || allowHex.has(m[0].toLowerCase())) continue
         hits.push({ kind: 'color', text: `${i + 1}: color ${m[0]}` })
       }
     }

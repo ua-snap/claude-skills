@@ -1,8 +1,9 @@
 # anti-slop-ui
 
 A Claude Code skill for reviewing and fixing a web front end so it stops
-looking like generic AI-generated design. MIT-licensed, like the rest of
-this repository.
+looking like generic AI-generated design. Its rules are for the interface;
+for a repository's own docs, only the copy rules apply. MIT-licensed, like
+the rest of this repository.
 
 This page is for people. Claude reads [SKILL.md](SKILL.md), which is the
 skill itself; nothing links here, so Claude doesn't load this file.
@@ -58,6 +59,10 @@ skill itself; nothing links here, so Claude doesn't load this file.
 - `docs/anti-slop-checklist.md`: the rules, adapted to the project.
 - `docs/design-cleanup-checklist.md`: a log of each pass, with an Open
   items list for anything deferred.
+
+Claude asks before adding the last two. Without them, the findings and
+open items go in the audit report and the pull request description, and
+the rules are used as they stand in the skill.
 
 The audit report ranks hotspots by severity and count, and keeps measured
 findings apart from judgment calls.

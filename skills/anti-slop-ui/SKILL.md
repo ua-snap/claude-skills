@@ -1,6 +1,6 @@
 ---
 name: anti-slop-ui
-description: Review and fix a web front end so it stops reading as generic AI-generated design ("AI slop"), using a house checklist, a per-project context file, a running pass log with open items, an audit report in chat before any fix, and scripted audits (type sizes and hex colors set by hand in the source; overflow, line length, text size and type scale on rendered pages; axe-core). Use when asked to audit or clean up a site's design, remove AI slop, apply the anti-slop checklist, run a design review pass, or work through a list of design review notes on an existing site.
+description: Review and fix a web front end so it stops reading as generic AI-generated design ("AI slop"), using a house checklist, a per-project context file, open items tracked across passes, an audit report in chat before any fix, and scripted audits (type sizes and hex colors set by hand in the source; overflow, line length, text size and type scale on rendered pages; axe-core). Use when asked to audit or clean up a site's design, remove AI slop, apply the anti-slop checklist, run a design review pass, or work through a list of design review notes on an existing site.
 license: MIT
 ---
 
@@ -19,6 +19,10 @@ the sources and their licenses are in [CREDITS.md](CREDITS.md). This skill
 needs neither of the other two. If `anti-slop-design` is installed, load
 its modules for more depth on design; if `antislop-copywriting` is
 installed, use it for the copy pass.
+
+The rules are written for the interface. For a repository's own docs, such
+as its README, apply only the copy rules, or use `antislop-copywriting` if
+it's installed.
 
 ## Two tests
 
@@ -40,15 +44,19 @@ cover the logo: could the page be anyone's? [S Gate 2]
    target instead of copying it. Ask the user for the visual direction;
    don't write one yourself. Later steps take their values from this file,
    so nothing is decided twice.
-2. **Keep two files in the project.** `docs/anti-slop-checklist.md` holds
-   the project's rules (start from [references/rules.md](references/rules.md),
-   keep the source tags, date each house decision).
-   `docs/design-cleanup-checklist.md` is the pass log: one section per pass,
-   each change as a checked box, and an Open items section of unchecked
-   boxes for anything deferred.
+2. **Ask where the findings should live.** By default, keep two files in
+   the project. `docs/anti-slop-checklist.md` is the project's copy of the
+   rules (start from [references/rules.md](references/rules.md), keep the
+   source tags, date each house decision). `docs/design-cleanup-checklist.md`
+   is the pass log: one section per pass, each change as a checked box, and
+   an Open items section for anything deferred. If the project doesn't want
+   more docs files, skip both: use rules.md as it stands, and keep the
+   findings and open items in the audit report and the pull request
+   description.
 3. **Audit before editing.** Run the scripts from "Verify each pass" first,
    as a baseline, then go page by page against the rules for what they
-   can't measure. Write every finding into the pass log as you go.
+   can't measure. Record every finding as you go, in the pass log if the
+   project has one.
 4. **Report the audit in chat, then stop.** Before changing anything, give
    the user a short report of where the problems cluster: the hotspots
    ranked, measured findings kept apart from judgment calls, a proposed
@@ -59,7 +67,8 @@ cover the logo: could the page be anyone's? [S Gate 2]
 5. **Fix in passes**, one theme per pass (type, color, layout, copy, charts,
    accessibility). When the user hands over a review list, treat each item
    as a checklist entry. If an item conflicts with an earlier rule, change
-   the rule in the checklist so the two agree.
+   the rule so the two agree, in the project's checklist if it has one, and
+   say so in the pass's closing note.
 6. **Verify each pass, then close it.** Run
    [scripts/audit-css.js](scripts/audit-css.js) on the source, and
    [scripts/audit-text.js](scripts/audit-text.js) with `--sizes` and
@@ -79,8 +88,8 @@ cover the logo: could the page be anyone's? [S Gate 2]
    said to skip them during the design passes. Layout changes can break
    tests that a visual check would miss: a narrower container changes what
    loads, and a renamed heading breaks a selector.
-8. **Before wrapping up**, list the open items from the pass log for the
-   user, and any reminders they asked for at PR time.
+8. **Before wrapping up**, list the open items for the user, and any
+   reminders they asked for at PR time.
 
 ## Rules in brief
 
