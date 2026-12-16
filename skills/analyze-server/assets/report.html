@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Blocks scripts and network requests, in case log text slips through unescaped. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>Server report: {{HOST}}</title>
+<style>
+  @page { size: Letter; margin: 0.8in 0.8in 0.9in; @bottom-right { content: counter(page) " of " counter(pages); font: 9pt Helvetica, Arial, sans-serif; color: #222; } }
+  body { font: 10.5pt/1.45 Helvetica, Arial, sans-serif; color: #111; margin: 0; }
+  h1 { font-size: 22pt; line-height: 1.2; margin: 0 0 4pt; }
+  h2 { font-size: 15pt; line-height: 1.25; margin: 26pt 0 6pt; padding-top: 8pt; border-top: 1.5pt solid #111; break-after: avoid; }
+  h3 { font-size: 11.5pt; margin: 14pt 0 4pt; break-after: avoid; }
+  p, ul, ol { margin: 0 0 8pt; }
+  ul, ol { padding-left: 16pt; }
+  table { width: 100%; border-collapse: collapse; margin: 6pt 0 12pt; font-size: 9.5pt; }
+  th, td { text-align: left; vertical-align: top; padding: 4pt 8pt 4pt 0; border-bottom: 0.5pt solid #999; overflow-wrap: anywhere; }
+  th { border-bottom: 1pt solid #111; overflow-wrap: normal; }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; }
+  code, pre { font-family: Menlo, Consolas, "DejaVu Sans Mono", monospace; font-size: 8.5pt; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #f2f2f2; padding: 6pt 8pt; margin: 4pt 0 10pt; }
+  .sev { white-space: nowrap; font-weight: bold; }
+  .critical, .high { color: #a30000; }
+  .medium { color: #7a4a00; }
+</style>
+</head>
+<body>
+
+<!-- Repeat or remove rows as needed. Every {{...}} must be replaced;
+     render-pdf.sh refuses a file that still has one. -->
+
+<h1>Server report: {{HOST}}</h1>
+<p>{{DATE}}. {{OS}}, up {{UPTIME}}. Logs checked: last {{DAYS}} days.<br>
+Purpose, as described by its owner: {{PURPOSE}}</p>
+
+<h3>Summary</h3>
+<p>{{Two or three sentences: overall state, the most urgent problem, what to do first.}}</p>
+
+<table>
+  <thead><tr><th>#</th><th>Severity</th><th>Finding</th><th>What to do</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td class="sev high">{{High}}</td><td>{{Finding}} (section {{N}})</td><td>{{Action}}</td></tr>
+  </tbody>
+</table>
+
+<h2>1. What system-level services and systems are running?</h2>
+<p>{{Direct answer.}}</p>
+<table>
+  <thead><tr><th>Service</th><th>What it does</th><th>Starts at boot</th><th>State</th></tr></thead>
+  <tbody><tr><td><code>{{unit}}</code></td><td>{{purpose}}</td><td>{{Yes/No}}</td><td>{{Running/Failed}}</td></tr></tbody>
+</table>
+
+<h2>2. Which log files are part of that?</h2>
+<p>{{Direct answer.}}</p>
+<table>
+  <thead><tr><th>Service</th><th>Where it logs</th><th>Rotated</th></tr></thead>
+  <tbody><tr><td>{{service}}</td><td><code>{{path or journal}}</code></td><td>{{Yes/No}}</td></tr></tbody>
+</table>
+
+<h2>3. Are there any issues identified in the logs?</h2>
+<p>{{Direct answer.}}</p>
+<h3>{{Issue}}</h3>
+<p>{{What it means, how often, when last seen, likely cause.}}</p>
+<pre>{{Short excerpt, escaped}}</pre>
+
+<h2>4. Are the services' configuration files set up correctly?</h2>
+<p>{{Direct answer.}}</p>
+<table>
+  <thead><tr><th>Service</th><th>Checked</th><th>Result</th></tr></thead>
+  <tbody><tr><td>{{service}}</td><td>{{Syntax and settings / Syntax only / Not checked}}</td><td>{{result}}</td></tr></tbody>
+</table>
+
+<h2>5. Is anything running that we do not expect to be running?</h2>
+<p>{{Direct answer.}}</p>
+<table>
+  <thead><tr><th>Item</th><th>Status</th><th>Why</th></tr></thead>
+  <tbody><tr><td><code>{{process, port, account, key or job}}</code></td><td>{{Needs confirming / Suspicious}}</td><td>{{reason}}</td></tr></tbody>
+</table>
+
+<h2>6. Storage, memory and CPU audit</h2>
+<p>{{Direct answer.}}</p>
+<h3>Storage</h3>
+<table>
+  <thead><tr><th>Mounted on</th><th>Size</th><th>Used</th><th>Inodes used</th><th>Notes</th></tr></thead>
+  <tbody><tr><td><code>{{/}}</code></td><td>{{size}}</td><td>{{%}}</td><td>{{%}}</td><td>{{largest users}}</td></tr></tbody>
+</table>
+<h3>Memory</h3>
+<p>{{Total, available, swap use, largest processes.}}</p>
+<h3>CPU</h3>
+<p>{{CPUs, load, busiest processes.}}</p>
+
+<h2>7. How can we proactively monitor this system to ensure proper security practices are in place? Can we automate that process?</h2>
+<p>{{Direct answer.}}</p>
+<h3>In place now</h3>
+<p>{{Firewall, updates, login blocking, auditing, monitoring, backups.}}</p>
+<h3>Recommended</h3>
+<table>
+  <thead><tr><th>Gap</th><th>Recommendation</th><th>Automated?</th></tr></thead>
+  <tbody><tr><td>{{gap}}</td><td>{{tool or practice}}</td><td>{{Yes / Partly / No}}</td></tr></tbody>
+</table>
+<h3>Setting up the automation</h3>
+<pre>{{Commands for this distribution}}</pre>
+
+<h2>Fixes, in order</h2>
+<p>Nothing on the server has been changed. Review each command before running it.</p>
+<h3>{{Finding 1}}</h3>
+<pre>{{commands}}</pre>
+<p>{{How to check it worked, and how to undo it.}}</p>
+
+<h2>Not checked</h2>
+<ul><li>{{Missing tool, timeout, cut-off output, or area outside the collector's reach, and why it matters.}}</li></ul>
+
+</body>
+</html>

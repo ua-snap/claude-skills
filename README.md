@@ -6,6 +6,7 @@ This repo is for common, application-agnostic Claude skills.
 | Skill | What it does |
 |---|---|
 | [anti-slop-ui](skills/anti-slop-ui/README.md) | Review and fix a web front end so it stops reading as generic AI-generated design: house checklist, project context, pass log, scripted audits. |
+| [analyze-server](skills/analyze-server/README.md) | Audit a Linux server and write a PDF report on its services, logs, configuration, resources and security. Runs only when you say "Use the skill Analyze Server". |
 
 Each skill lives in `skills/<name>/` with a `SKILL.md` (what Claude reads),
 a `README.md` (an overview for people), and a `CREDITS.md` for any outside
