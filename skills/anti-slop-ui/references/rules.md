@@ -19,9 +19,10 @@ Authors, links and licenses are in [../CREDITS.md](../CREDITS.md). Values in
 ## Direction
 
 - [ ] The visual idea is one sentence about something you can see, such as
-      "an engineering data sheet: one left edge, hairline rules, aligned
-      digits, color only for data". A sentence about what the design avoids
-      doesn't count. [S Gate 6, S 15]
+      "an engineering data sheet: one left edge, aligned digits, color only
+      for data". A sentence about what the design avoids doesn't count. It
+      comes from the user; an example here isn't a default to copy.
+      [S Gate 6, S 15]
 
 ## Typography
 
@@ -41,17 +42,22 @@ Authors, links and licenses are in [../CREDITS.md](../CREDITS.md). Values in
       at body size and set apart by weight. [H]
 - [ ] Body copy is capped at {line length cap, e.g. 65ch}, set once on text
       elements and measured in each element's own size. No other caps are
-      added. When a block needs a full-width rule, wrap its `<p>` in a
-      `<div>` and draw the rule on the `<div>`. [H, S 04]
+      added. [H, S 04]
 - [ ] Citations are ordinary paragraphs, without a grey blockquote box. [H]
 - [ ] Layouts are sized for the body size, with columns in `rem`. A side
       column that wraps one word per line is too narrow. [H]
 - [ ] Notes, captions, table headings and metadata use the text color.
       Input placeholders are the one place grey is allowed, and they still
       meet contrast. [H]
-- [ ] The interface uses one type family, plus a wordmark face if the brand
-      has one. Numbers that line up use `font-variant-numeric: tabular-nums`
-      instead of a monospace face. [H, G §8, S 04]
+- [ ] The interface uses one type family, the wordmark included, unless
+      the user says the brand needs another face. Numbers that line up use
+      `font-variant-numeric: tabular-nums` instead of a monospace face.
+      [H, G §8, S 04]
+- [ ] The site loads only the font files its pages render: the weights
+      and styles in use, measured on the rendered pages, served from the
+      site itself rather than a font service. A weight that only the
+      framework asks for is left out, and the browser uses the nearest one
+      loaded. [H]
 - [ ] Headings have no uppercase, letter-spaced eyebrow label above them.
       [G §1, S 04]
 - [ ] Wrapped headings use `text-wrap: balance` so one word isn't left
@@ -72,8 +78,8 @@ Authors, links and licenses are in [../CREDITS.md](../CREDITS.md). Values in
 
 ## Layout
 
-- [ ] Rules and spacing separate sections. Content isn't boxed in cards.
-      [G §5, S 02, S Gate 1]
+- [ ] Spacing and headings separate sections. Content isn't boxed in
+      cards. [G §5, S 02, S Gate 1]
 - [ ] A set of similar items is laid out as a list. There are no grids of
       identical cards. [G §5, S Gate 1]
 - [ ] The page doesn't open with a centered hero of badge, headline, grey
@@ -83,6 +89,28 @@ Authors, links and licenses are in [../CREDITS.md](../CREDITS.md). Values in
 - [ ] Sections don't alternate background colors. [S 05]
 - [ ] The product appears early, as a real example of what it produces,
       before any description of it. [S 05]
+
+## Custom CSS
+
+- [ ] The framework does the work first: its components, its spacing
+      helpers and its grid helpers come before any custom rule. A rule
+      that only sets a margin or padding becomes a spacing helper. [H]
+- [ ] The framework itself is left alone: no edits to its components,
+      variables or config to suit one element, and no overrides of a
+      library's own styles (maps, widgets), unless the user asks. [H]
+- [ ] Every custom rule carries its reason: a comment saying what it does
+      that the framework can't. A rule whose reason can't be written is
+      deleted. [H, G core]
+- [ ] There's no decoration the user didn't ask for: borders, hairline
+      rules, dividers, frames, outlines, shadows, rounded corners or
+      background fills. Each one the user asked for is listed in the
+      context file and marked in the source with `anti-slop: allow` and
+      the reason. Focus rings are required, so they pass. Checked by
+      `audit-css.js`. [H, G core]
+- [ ] Repeated rules are questioned before they're merged into one class:
+      deleting a pattern no one asked for beats tidying it. [H]
+- [ ] There's no dead CSS: empty `<style>` blocks, unused variables, rules
+      that never match and rules that repeat the framework's reset. [H]
 
 ## Labels, badges and state
 
@@ -159,6 +187,8 @@ Authors, links and licenses are in [../CREDITS.md](../CREDITS.md). Values in
 
 - [ ] Checked at 375, 768, 1024 and 1440px. [S Gate 5]
 - [ ] Every decorative element passes the motivated-move test. [G core]
+- [ ] Every border, shadow and fill in the diff is one the user asked for.
+      [H]
 - [ ] Every page passes the logo test. [S Gate 2]
 - [ ] The project's test suite passes, or its failures are known and were
       there before. [H]

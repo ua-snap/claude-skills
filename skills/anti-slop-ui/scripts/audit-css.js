@@ -1,12 +1,14 @@
 #!/usr/bin/env node
-// Find type and color set by hand in a project's source: font-size,
-// letter-spacing, line-height and the font shorthand in stylesheets,
-// component styles, inline styles and chart code, plus hex colors outside
-// the files where the palette is defined.
+// Find type, color and decoration set by hand in a project's source:
+// font-size, letter-spacing, line-height and the font shorthand in
+// stylesheets, component styles, inline styles and chart code; hex colors
+// outside the files where the palette is defined; and borders, outlines,
+// shadows, rounded corners and background fills in CSS.
 //
 // Usage (no dependencies):
 //   node audit-css.js <dir-or-file> [more...] [--tokens=path,path]
-//     [--allow-vars] [--no-hex] [--allow-hex=#fff,...] [--ext=.vue,.scss,...] [--summary]
+//     [--allow-vars] [--no-hex] [--allow-hex=#fff,...] [--no-decor]
+//     [--ext=.vue,.scss,...] [--summary]
 //
 // --tokens      files or folders where the type scale and palette are
 //               defined (framework config, token or variables files);
@@ -18,6 +20,16 @@
 // --allow-hex   hex values the project has decided to allow in components,
 //               such as --allow-hex=#fff,#ffffff,#000 for plain white and
 //               black. Prefer the framework's named token where it has one.
+// --no-decor    skip the decoration check. By default every border,
+//               outline, box-shadow, text-shadow, border-radius and
+//               background in CSS is reported, whatever its value comes
+//               from (a token counts too), because the question is whether
+//               the decoration should exist at all. Values that remove one
+//               (0, none, transparent and the reset keywords) pass, and so
+//               do outlines and shadows under a :focus selector, since
+//               focus rings are required. Only CSS is read: stylesheets,
+//               <style> blocks and style attributes, not script files or
+//               <script> blocks.
 // --ext         file types to scan (default: the common style, markup and
 //               script types)
 // --summary     print only the summary: files ranked by findings, split
@@ -26,7 +38,8 @@
 // Skipped: node_modules, build output, tests, *.min.* files, reset values
 // (inherit, initial, unset, revert, 100%, 1em), comment lines (so
 // commented-out CSS doesn't count), issue references ("issue #452"), and
-// any line that contains "anti-slop: allow" (say why in that comment).
+// any line that contains "anti-slop: allow", or follows a line that does
+// (say why in that comment).
 //
 // Not caught: sizes inside nested chart options (Plotly's font: { size: 12 })
 // and canvas font strings. Review chart code by hand.
@@ -44,12 +57,13 @@ const flag = (name, fallback) => {
 const list = s => s.split(',').map(x => x.trim()).filter(Boolean)
 const roots = args.filter(a => !a.startsWith('--'))
 if (roots.length === 0) {
-  console.error('Usage: audit-css.js <dir-or-file> [more...] [--tokens=path,path] [--allow-vars] [--no-hex] [--allow-hex=#fff,...] [--ext=.vue,.scss,...] [--summary]')
+  console.error('Usage: audit-css.js <dir-or-file> [more...] [--tokens=path,path] [--allow-vars] [--no-hex] [--allow-hex=#fff,...] [--no-decor] [--ext=.vue,.scss,...] [--summary]')
   process.exit(2)
 }
 const tokens = list(flag('tokens', '')).map(p => path.resolve(p))
 const allowVars = args.includes('--allow-vars')
 const checkHex = !args.includes('--no-hex')
+const checkDecor = !args.includes('--no-decor')
 const summaryOnly = args.includes('--summary')
 const allowHex = new Set(list(flag('allow-hex', '')).map(h => h.toLowerCase()))
 const exts = new Set(list(flag('ext', '.css,.scss,.sass,.less,.styl,.vue,.svelte,.astro,.html,.jsx,.tsx,.js,.ts,.mjs')))
@@ -84,6 +98,13 @@ const rules = [
   // JS objects, inline style props: fontSize: 12, lineHeight = 1.4
   { re: /(?<![\w$])(fontSize|letterSpacing|lineHeight)\s*[:=]\s*([^,;)}\n]+)/g, kind: 'js' },
 ]
+// CSS decoration: border, border-top, border-inline-start, outline,
+// box-shadow, text-shadow, border-radius, background and background-color
+// or -image. Not border-color or border-style alone, which change a border
+// something else draws, and not border-collapse or border-spacing.
+const DECOR = /(?<![\w-])(border(?:-(?:top|right|bottom|left|block|inline)(?:-(?:start|end))?)?|border(?:-(?:top|bottom)-(?:left|right)|-(?:start|end)-(?:start|end))?-radius|border-width|outline|box-shadow|text-shadow|background(?:-color|-image)?)\s*:\s*([^;{}"'\n]+)/gi
+const SCRIPT_EXT = new Set(['.js', '.ts', '.mjs', '.cjs', '.jsx', '.tsx'])
+const NO_DECOR = /^(0|0px|none|transparent|inherit|initial|unset|revert|revert-layer)(\s+none)?$/i
 const HEX = /(?<![\w&#])#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})(?![\w-])/g
 const NOT_A_COLOR = /((href|to|id|for|xlink:href|url\()\s*=?\s*["']?|(issue|pr|pull request|ticket|bug|see)\s*)$/i
 // A line that starts a comment, or continues a block comment (" * text"),
@@ -103,8 +124,18 @@ const perFile = []
 for (const file of files) {
   const lines = fs.readFileSync(file, 'utf8').split('\n')
   const hits = []
+  let selector = '' // the last line that opened a block, for :focus
+  // The decoration check reads CSS only: not script files, and not the
+  // <script> block of a component, where `outline:` or `background:` is an
+  // object key.
+  const scriptFile = SCRIPT_EXT.has(path.extname(file))
+  let inScript = false
   lines.forEach((line, i) => {
-    if (line.includes('anti-slop: allow') || COMMENT.test(line)) return
+    if (/<script\b/i.test(line)) inScript = true
+    if (/<\/script>/i.test(line)) inScript = false
+    if (line.includes('{') && !COMMENT.test(line)) selector = line
+    const allowedHere = line.includes('anti-slop: allow') || (i > 0 && lines[i - 1].includes('anti-slop: allow'))
+    if (allowedHere || COMMENT.test(line)) return
     const seen = new Set()
     for (const { re, kind } of rules) {
       for (const m of line.matchAll(re)) {
@@ -114,6 +145,15 @@ for (const file of files) {
         if (allowed(m[2], kind) || seen.has(m.index)) continue
         seen.add(m.index)
         hits.push({ kind: 'type', text: `${i + 1}: ${prop}: ${value.slice(0, 40)}` })
+      }
+    }
+    if (checkDecor && !scriptFile && !inScript) {
+      for (const m of line.matchAll(DECOR)) {
+        const prop = m[1].toLowerCase()
+        const value = clean(m[2])
+        if (value === '' || NO_DECOR.test(value)) continue
+        if (/^(outline|box-shadow)$/.test(prop) && /:focus/.test(selector)) continue
+        hits.push({ kind: 'decor', text: `${i + 1}: ${prop}: ${value.slice(0, 40)}` })
       }
     }
     if (checkHex) {
@@ -126,7 +166,8 @@ for (const file of files) {
   if (hits.length) {
     found += hits.length
     const name = path.relative(process.cwd(), file) || file
-    perFile.push({ name, type: hits.filter(h => h.kind === 'type').length, color: hits.filter(h => h.kind === 'color').length })
+    const count = kind => hits.filter(h => h.kind === kind).length
+    perFile.push({ name, type: count('type'), color: count('color'), decor: count('decor') })
     if (!summaryOnly) {
       console.log(name)
       for (const h of hits) console.log(`     ${h.text}`)
@@ -134,13 +175,15 @@ for (const file of files) {
   }
 }
 if (perFile.length) {
-  perFile.sort((a, b) => b.type + b.color - (a.type + a.color))
+  const total = f => f.type + f.color + f.decor
+  perFile.sort((a, b) => total(b) - total(a))
   const w = Math.max(...perFile.map(f => f.name.length))
   const sum = k => perFile.reduce((n, f) => n + f[k], 0)
+  const row = (name, t, c, d) => `  ${name.padEnd(w)}  ${String(t).padStart(4)}  ${String(c).padStart(5)}  ${String(d).padStart(5)}`
   console.log(`${summaryOnly ? '' : '\n'}Summary by file, most findings first:`)
-  console.log(`  ${'file'.padEnd(w)}  type  color`)
-  for (const f of perFile) console.log(`  ${f.name.padEnd(w)}  ${String(f.type).padStart(4)}  ${String(f.color).padStart(5)}`)
-  console.log(`  ${'total'.padEnd(w)}  ${String(sum('type')).padStart(4)}  ${String(sum('color')).padStart(5)}`)
+  console.log(`  ${'file'.padEnd(w)}  type  color  decor`)
+  for (const f of perFile) console.log(row(f.name, f.type, f.color, f.decor))
+  console.log(row('total', sum('type'), sum('color'), sum('decor')))
 }
-console.log(found ? `\n${found} hand-set value${found === 1 ? '' : 's'} in ${perFile.length} of ${files.length} files scanned` : `ok   ${files.length} files scanned`)
+console.log(found ? `\n${found} finding${found === 1 ? '' : 's'} in ${perFile.length} of ${files.length} files scanned` : `ok   ${files.length} files scanned`)
 process.exit(found ? 1 : 0)
