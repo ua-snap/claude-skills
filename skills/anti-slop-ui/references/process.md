@@ -82,14 +82,25 @@ these; `audit-css.js --summary` prints only its summary.
 - `audit-css.js` reports `font-size`, `letter-spacing`, `line-height` and
   `font` shorthand with a size, in stylesheets, `<style>` blocks, `style`
   attributes and chart code (`.attr('font-size', 12)`, `fontSize: 12`),
-  plus hex colors outside the token files. Pass the token files from the
+  plus hex colors outside the token files, plus decoration in CSS:
+  borders, outlines, shadows, rounded corners and backgrounds. Pass the token files from the
   context file as `--tokens`, including chart and map palettes. With
   `--allow-vars`, a value that only names a token (`$size-5`,
   `var(--size-5)`, `TEXT_SIZE`) passes; without it, any size in a component
   is reported, which is the rule as written. Comment lines are skipped.
   Mark a deliberate exception with an `anti-slop: allow` comment that says
-  why. The scan can't see sizes in nested chart options (Plotly's
-  `font: { size: 12 }`), so check chart code by hand too.
+  why, on the line itself or the line above. The scan can't see sizes in
+  nested chart options (Plotly's `font: { size: 12 }`), so check chart
+  code by hand too.
+
+  The decoration check reports every border, outline, shadow, rounded
+  corner and background, whether its value is a token or not: the
+  question is whether it should be there at all. Values that remove one
+  (`0`, `none`, `transparent`) pass, and so do outlines and shadows under
+  a `:focus` selector. It reads CSS only, not script files or `<script>`
+  blocks. Each decoration the user asked for gets an `anti-slop: allow`
+  comment and a line in the context file; the rest go. `--no-decor` skips
+  the check.
 
   White and black count as hand-set colors too. Use the framework's named
   token where it has one (`$white`, `var(--white)`). If the project decides
@@ -130,8 +141,8 @@ Things that went wrong or took a second try on earlier cleanups.
   wrapper also squeezes the tables and charts inside it. Cap `p`, `li`,
   `dt`, `dd`, `figcaption` and `blockquote` once, globally, and remove the
   per-component caps.
-- A rule drawn on a capped paragraph shrinks with it, so put the border on
-  a wrapping `<div>`.
+- If the user asks for a rule across a capped paragraph, draw it on a
+  wrapping `<div>`: a border on the paragraph shrinks with the cap.
 - Page width took three tries. A narrow column under a full-width navbar
   looked cramped, and full-width fluid looked sprawling and stretched lists
   out. A wider centered column with left-aligned text worked. Ask before
@@ -144,8 +155,8 @@ Things that went wrong or took a second try on earlier cleanups.
 - For screenshots used as previews, take them at a width where the content
   doesn't wrap, at 2x, and show them smaller in a fixed-ratio frame that
   fades out. Write full alt text that includes the numbers. Retake them
-  after any change to what they show, and crop out stray edges such as
-  section rules.
+  after any change to what they show, borders and fills included, and
+  crop out stray edges.
 - A grid of six items reads better as 3 × 2 than as an auto-fill grid,
   which becomes one long row on wide screens.
 - For definition lists, a two-column grid (term on the left, answer on the
@@ -164,6 +175,37 @@ Things that went wrong or took a second try on earlier cleanups.
 - In Vue with Vite, removing a component's `<style>` block can leave the
   dev server requesting the old style module, and Sass reports
   "expected '{'". Restart the dev server.
+- Decoration nobody asked for is the CSS most likely to come back out.
+  One cleanup merged ten copies of a hairline rule into one shared class,
+  then removed them all, along with the rules between report sections and
+  a border and grey fill around the maps. They had come from
+  an example visual direction ("hairline rules where other sites use
+  boxes") that ended up in the project's context file, and when the user
+  asked why the maps were framed, no one had a reason. Ask whether a
+  pattern should exist before merging it, and keep the spacing that came
+  with it when it goes.
+- Leave the framework and its libraries alone. The site's own CSS is what
+  a cleanup changes; the framework's variables, components and helpers,
+  and a library's styles (Leaflet's map background), stay as they are
+  unless the user asks. Out-specifying a library's stylesheet to restyle
+  it is a sign the rule isn't wanted.
+- A helper that doesn't exist fails silently. Bulma's gap helpers take an
+  `is-` prefix (`is-column-gap-6`) and its spacing helpers don't (`mt-4`).
+  Check each helper's name in the framework's source, and the computed
+  style on the page.
+- Count the fonts the pages actually render before trimming the font
+  request: the computed family, weight and style of every text node, on
+  every page. One site loaded six files from two families, and three
+  weights of one family covered everything. A weight only the framework
+  asks for (Bulma's buttons ask for 500) can go, since the browser uses the
+  nearest weight loaded, and the framework stays untouched. A display face
+  for one wordmark is a whole family to load. Serve the files from the
+  site with a package such as Fontsource rather than a font service, and
+  check that chart image exports still embed them.
+- Before a CSS pass, take full-page screenshots of every audited page at
+  every width, and compare after. Merging rules into helpers should change
+  nothing; a comparison shows the few pixels that did move, so each can
+  be explained or reverted.
 - Automated keyboard tests can mislead. Playwright releases keys instantly,
   which can defeat widgets that act in a `setTimeout(0)` after keydown.
   Confirm by hand before changing a control that works.

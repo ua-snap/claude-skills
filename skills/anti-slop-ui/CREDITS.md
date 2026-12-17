@@ -15,7 +15,7 @@ here; each is cited by name and section, with a link to the original.
   smells as [G §n] ("Smell n") and its section 1, "The Core Philosophy: The
   Motivated Move", as [G core], and restate its ideas in our own words. The
   numbers refer to the pinned revision; if the gist changes, check them
-  before updating the pin. The first of this skill's two tests, the
+  before updating the pin. The first of this skill's three tests, the
   motivated-move test, comes from this gist; read it for the author's own
   explanation.
 

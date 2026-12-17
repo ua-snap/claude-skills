@@ -75,7 +75,7 @@ findings apart from judgment calls.
 | [references/rules.md](references/rules.md) | The full checklist, every item tagged with its source |
 | [references/project-context.template.md](references/project-context.template.md) | Template for the project's `docs/anti-slop-context.md` |
 | [references/process.md](references/process.md) | Working with the user, verification, lessons learned |
-| [scripts/audit-css.js](scripts/audit-css.js) | Scans the source for type sizes and hex colors set by hand outside the token files |
+| [scripts/audit-css.js](scripts/audit-css.js) | Scans the source for type sizes and hex colors set by hand outside the token files, and for borders, shadows, rounded corners and fills nobody marked as asked for |
 | [scripts/audit-text.js](scripts/audit-text.js) | Checks rendered pages for sideways scroll, overlong lines, text under the body size or off the type scale |
 | [scripts/axe.js](scripts/axe.js) | Runs axe-core (WCAG A and AA) and reports violations by impact |
 | [CREDITS.md](CREDITS.md) | Outside sources, their licenses, and how they're used |
@@ -107,11 +107,13 @@ be measured:
 |---|---|
 | Type sizes, letter spacing, line height only from the framework | `audit-css.js` in the source, `audit-text.js --sizes` on the page |
 | No hex colors outside the palette's token files | `audit-css.js` |
+| No borders, shadows, rounded corners or fills the user didn't ask for | `audit-css.js` |
 | Nothing under the body size, line length cap, no sideways scroll | `audit-text.js` |
 | Contrast, focus, landmarks and other WCAG A and AA basics | `axe.js` |
 
-Everything else (cards, badges, copy, visual direction) is a judgment call
-that Claude, or you, makes against the checklist.
+Everything else (cards, badges, copy, visual direction, whether a custom
+rule has a reason) is a judgment call that Claude, or you, makes against
+the checklist.
 
 ## Running the scripts yourself
 

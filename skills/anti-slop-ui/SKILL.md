@@ -1,6 +1,6 @@
 ---
 name: anti-slop-ui
-description: Review and fix a web front end so it stops reading as generic AI-generated design ("AI slop"), using a house checklist, a per-project context file, open items tracked across passes, an audit report in chat before any fix, and scripted audits (type sizes and hex colors set by hand in the source; overflow, line length, text size and type scale on rendered pages; axe-core). Use when asked to audit or clean up a site's design, remove AI slop, apply the anti-slop checklist, run a design review pass, or work through a list of design review notes on an existing site.
+description: Review and fix a web front end so it stops reading as generic AI-generated design ("AI slop"), using a house checklist, a per-project context file, open items tracked across passes, an audit report in chat before any fix, and scripted audits (type sizes, hex colors and decoration such as borders, shadows and fills set by hand in the source; overflow, line length, text size and type scale on rendered pages; axe-core). Use when asked to audit or clean up a site's design, remove AI slop, apply the anti-slop checklist, run a design review pass, or work through a list of design review notes on an existing site.
 license: MIT
 ---
 
@@ -24,11 +24,13 @@ The rules are written for the interface. For a repository's own docs, such
 as its README, apply only the copy rules, or use `antislop-copywriting` if
 it's installed.
 
-## Two tests
+## Three tests
 
 For every visual element, ask: does it show state, hierarchy or a next step
 for _this_ product's users? If not, remove it. [G core] For every page,
-cover the logo: could the page be anyone's? [S Gate 2]
+cover the logo: could the page be anyone's? [S Gate 2] For every CSS rule
+the project writes, ask: what does it do that the framework doesn't, and
+who asked for it? If there's no answer to both, delete it. [H]
 
 ## Protocol
 
@@ -64,11 +66,11 @@ cover the logo: could the page be anyone's? [S Gate 2]
    [references/process.md](references/process.md#audit-report). Then ask
    which pass to start with, and wait. If the user said up front not to
    wait, still post the report, then begin with the first pass.
-5. **Fix in passes**, one theme per pass (type, color, layout, copy, charts,
-   accessibility). When the user hands over a review list, treat each item
-   as a checklist entry. If an item conflicts with an earlier rule, change
-   the rule so the two agree, in the project's checklist if it has one, and
-   say so in the pass's closing note.
+5. **Fix in passes**, one theme per pass (type, color, layout and custom
+   CSS, copy, charts, accessibility). When the user hands over a review
+   list, treat each item as a checklist entry. If an item conflicts with
+   an earlier rule, change the rule so the two agree, in the project's
+   checklist if it has one, and say so in the pass's closing note.
 6. **Verify each pass, then close it.** Run
    [scripts/audit-css.js](scripts/audit-css.js) on the source, and
    [scripts/audit-text.js](scripts/audit-text.js) with `--sizes` and
@@ -77,8 +79,8 @@ cover the logo: could the page be anyone's? [S Gate 2]
    commands and options are in
    [references/process.md](references/process.md#verification).
 
-   The scripts measure sizes, colors and accessibility basics. Cards,
-   badges, copy and direction still need your judgment.
+   The scripts measure sizes, colors, decoration and accessibility basics.
+   Cards, badges, copy and direction still need your judgment.
 
    Close each pass in chat with the before-and-after counts from the
    scripts' summaries and the few choices you made on purpose, with
@@ -106,9 +108,23 @@ A summary of the house rules. The full list, with sources, is in
 - Cap body copy at about 65ch, set once on text elements (`p`, `li`, `dt`,
   `dd`, `figcaption`, `blockquote`), so charts and tables keep their full
   width.
-- Separate sections with rules and spacing. Avoid grids of identical
+- Separate sections with spacing and headings. Avoid grids of identical
   bordered boxes, alternating background bands, and a centered hero of
   badge, headline and two buttons.
+- Write as little CSS as you can, and none without a reason. Use the
+  framework's components and its spacing and grid helpers first, and leave
+  the framework itself alone unless the user asks: no edits to its
+  components, variables or config to suit one element. Each custom rule
+  says in a comment what the framework can't do.
+- Add no decoration the user didn't ask for: borders, hairline rules,
+  dividers, frames, shadows, rounded corners or background fills. Each one
+  the user does ask for is listed in the context file and marked
+  `anti-slop: allow` in the source, with the reason.
+- Delete dead CSS: empty style blocks, unused variables, rules that never
+  match and rules that repeat the framework's reset. Before merging
+  repeated rules into one class, ask whether they should exist at all.
+- Load only the font files the pages render: one family, wordmark
+  included, in the weights in use, served from the site.
 - Where the product shows data, use color for the data.
 - Write copy that names things: no marketing verbs, no mention of the
   stack, and buttons that say what they do.
